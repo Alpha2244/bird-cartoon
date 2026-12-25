@@ -1,6 +1,6 @@
 """story.txt -> story.json using Gemini.   python planner.py story.txt story.json"""
 import json, os, sys, time, urllib.request, urllib.error
-import backgrounds, objects, rig, places, recipes
+import backgrounds, objects, rig, places, pictures, recipes
 MODELS=["gemini-3.8-flash","gemini-3.6-flash","gemini-3.5-flash"]
 SIZE={k:v["size"] for k,v in rig.CHARS.items()}
 TIMES=["day","evening","night","dark","rain"]
@@ -24,6 +24,7 @@ and keep their x positions at least 320 apart. Important objects must be big (at
 birds (who):
 {who}
 places: {list(backgrounds.PLACES)}   times: {TIMES}
+(places starting with art_ are painted pictures in a softer style; do not mix too many styles in one story)
 actions: {list(rig.A)}
 objects: {list(objects.OBJECTS)}  (food_mat x640 y690 front; a cage is cage_back (back) plus cage_front (front) at the same x,y; object x,y is its bottom centre)
 Only if the story needs a place or object that is NOT in the lists, add it to new_places or new_objects and use that name.

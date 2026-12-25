@@ -12,6 +12,7 @@ Give an idea or a script, get a bird cartoon video.
 | `characters/all.png`, `characters/previews/` | pictures of the birds |
 | `actions/actions.json` | 12 actions |
 | `backgrounds.py`, `places.py`, `assets/places/` | 17 places |
+| `pictures.py`, `assets/packs/`, `assets/images/` | ready-made and your own picture backgrounds |
 | `layout.py` | keeps birds from covering each other |
 | `objects.py`, `assets/objects/` | objects |
 | `camera.py` | camera moves |
