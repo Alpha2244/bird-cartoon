@@ -1,6 +1,6 @@
 """story.txt -> story.json using Gemini.   python planner.py story.txt story.json"""
 import json, os, sys, time, urllib.request, urllib.error
-import backgrounds, objects, rig, recipes
+import backgrounds, objects, rig, places, recipes
 MODELS=["gemini-3.8-flash","gemini-3.6-flash","gemini-3.5-flash"]
 SIZE={k:v["size"] for k,v in rig.CHARS.items()}
 TIMES=["day","evening","night","dark","rain"]
@@ -18,7 +18,9 @@ Reply with JSON only:
 Picture is 1280x720. path x,y is where the FEET are; the ground is y 590-660. Times are seconds from the start of that scene.
 Birds face right; "flip":true faces left. To enter or leave, start or end x below -200 or above 1480.
 Use "air":true and action "fly" for flying. Add "scroll":260 to a scene in the sky.
-Use only the birds the story needs, at most 6 in one scene, not standing on top of each other.
+Make 7 to 9 scenes, about 40 seconds in total. Change the place (or at least the time or camera) between scenes and use
+at least 4 different places when the story allows. Use only the birds the story needs, at most 4 on the ground in one scene,
+and keep their x positions at least 320 apart. Important objects must be big (at least 150 wide and tall) and stand where no bird covers them.
 birds (who):
 {who}
 places: {list(backgrounds.PLACES)}   times: {TIMES}
@@ -29,7 +31,7 @@ shape is one of: {{"type":"rect"|"ellipse","box":[x1,y1,x2,y2],"color":hex,"outl
 {{"type":"line","points":[[x,y]],"color":hex,"width":n}}; places may also use {{"type":"tree","x":n,"y":n,"size":1}}, {{"type":"hill","y":n,"height":n,"color":hex}}, {{"type":"flowers","y":n}}.
 In a place, leave the ground (y 560-720) open for the birds. Object shapes use coordinates inside its own width and height.
 camera shots: {SHOTS} ("who" only for close_up and follow). shake strength 0 to 1, only for surprises.
-Scenes are 3 to 9 seconds. Input:
+Scenes are 4 to 7 seconds. Input:
 """
 def ask(text):
     key=os.environ.get("GEMINI_API_KEY") or sys.exit("GEMINI_API_KEY is missing")

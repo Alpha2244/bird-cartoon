@@ -2,7 +2,7 @@
 Gemini writes these files. They are data only, never code."""
 import glob, json, os, random, re
 from PIL import Image, ImageDraw
-import backgrounds, objects
+import backgrounds, objects, places
 HERE=os.path.dirname(os.path.abspath(__file__))
 W,H=1280,720
 TINT={"day":None,"evening":(235,175,170),"night":(95,110,175),"dark":(140,95,130),"rain":(160,175,195)}

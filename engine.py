@@ -1,7 +1,7 @@
 """story.json -> video.   python engine.py story.json out.mp4"""
 import json, math, random, subprocess, sys
 from PIL import Image, ImageDraw, ImageEnhance, ImageChops
-import backgrounds, objects, rig, recipes
+import backgrounds, objects, rig, places, recipes, layout
 from camera import Camera
 W,H,FPS=1280,720,24
 birds={}; sized={}
@@ -18,6 +18,9 @@ def picture(who,act,time,size,flip):
         out=im.resize((int(im.width*k),int(im.height*k)),Image.LANCZOS)
         sized[key]=(out.transpose(Image.FLIP_LEFT_RIGHT) if flip else out, floor*k)
     return sized[key]
+def bird_width(who,size):
+    box=picture(who,"stand",0,size,False)[0].getbbox()
+    return (box[2]-box[0])*.95
 def ease(t): t=max(0,min(1,t)); return t*t*(3-2*t)
 def where(keys,t):
     """keys: [[time,x,y], ...]  x,y = feet"""
@@ -39,6 +42,7 @@ def render(story,out):
     ff=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-",
         "-c:v","libx264","-crf","19","-pix_fmt","yuv420p","-movflags","+faststart",out],stdin=subprocess.PIPE)
     for si,sc in enumerate(story["scenes"]):
+        sc=layout.arrange(sc,bird_width)
         bg=backgrounds.make(sc["place"],sc.get("time","day"),sc.get("seed",si+1))
         props=[(objects.OBJECTS[o["name"]](),o) for o in sc.get("objects",[])]
         frames=int(sc["seconds"]*FPS)

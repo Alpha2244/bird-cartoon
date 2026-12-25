@@ -40,7 +40,7 @@ class Camera:
         if s=="pull_out": x,y=self.target(c["who"],t) if "who" in c else (W/2,H*.62); return x+(W/2-x)*u,y+(H/2-y)*u,1.6-.6*u
         if s in ("pan_right","pan_left"):
             v=u if s=="pan_right" else 1-u; return W*.43+W*.14*v,H*.58,1.18
-        if s=="close_up": x,y=self.target(c["who"],t); return x,y,c.get("zoom",1.6)+.08*u
+        if s=="close_up": x,y=self.target(c["who"],t); return x,y,c.get("zoom",1.3)+.08*u
         if s=="follow": x,y=self.target(c["who"],t); return x,y,c.get("zoom",1.4)
         raise ValueError("unknown camera shot "+s)
     def apply(self,img,t,dt):

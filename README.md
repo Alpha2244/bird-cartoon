@@ -11,7 +11,8 @@ Give an idea or a script, get a bird cartoon video.
 | `characters/characters.json` | all 26 birds: name, role, size, colours |
 | `characters/all.png`, `characters/previews/` | pictures of the birds |
 | `actions/actions.json` | 12 actions |
-| `backgrounds.py`, `assets/places/` | places |
+| `backgrounds.py`, `places.py`, `assets/places/` | 17 places |
+| `layout.py` | keeps birds from covering each other |
 | `objects.py`, `assets/objects/` | objects |
 | `camera.py` | camera moves |
 | `planner.py` | Gemini: idea -> script -> scenes |
