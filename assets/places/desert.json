@@ -1,0 +1,1 @@
+{"sky": ["#78bdf0", "#ffe8b0"], "shapes": [{"type": "ellipse", "box": [1040, 70, 1160, 190], "color": "#ffd84a"}, {"type": "hill", "y": 400, "height": 60, "color": "#d9a860"}, {"type": "hill", "y": 470, "height": 35, "color": "#e8bd70"}, {"type": "hill", "y": 540, "height": 15, "color": "#f0cc85"}]}

@@ -1,16 +1,22 @@
 # bird-cartoon
-Write a story, get a bird cartoon video.
+Give an idea or a script, get a bird cartoon video.
 
-## How to make a video
-1. Open `story.txt`, press the pencil, write your story, press **Commit changes**.
-2. Open **Actions** -> **Make video** -> **Run workflow**.
-3. When the run is green, open it and download **video** (at the bottom).
+## Make a video
+**Actions** -> **Make video** -> **Run workflow** -> type your idea -> run.
+(Or leave the box empty and write in `story.txt`.) Download **video** from the finished run.
 
-## What it can use now
-- Birds: Meena Chidya, Khaond, Zwe, Lor, Badmash Khan
-- Places: home, meadow, village, forest, sky, lair
-- Actions: stand, walk, hop, fly, land, peck, drink, preen, sleep, talk, cry, scared
-- Objects: food mat, cage, lantern
-- No voice or sound yet.
+## What is inside
+| Folder / file | What it holds |
+|---|---|
+| `characters/characters.json` | all 26 birds: name, role, size, colours |
+| `characters/all.png`, `characters/previews/` | pictures of the birds |
+| `actions/actions.json` | 12 actions |
+| `backgrounds.py`, `assets/places/` | places |
+| `objects.py`, `assets/objects/` | objects |
+| `camera.py` | camera moves |
+| `planner.py` | Gemini: idea -> script -> scenes |
+| `engine.py` | draws the video |
 
-`story.json` (in the download) is the scene plan Gemini made.
+If a story needs a new place or object, Gemini describes it with simple shapes. It is saved in `assets/` and used again. These look simpler than the built-in ones.
+
+No voice or sound yet.

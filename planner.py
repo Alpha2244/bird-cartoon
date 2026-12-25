@@ -1,27 +1,39 @@
 """story.txt -> story.json using Gemini.   python planner.py story.txt story.json"""
 import json, os, sys, time, urllib.request, urllib.error
-import backgrounds, objects, rig
+import backgrounds, objects, rig, recipes
 MODELS=["gemini-3.8-flash","gemini-3.6-flash","gemini-3.5-flash"]
-SIZE={"meena":300,"khaond":320,"zwe":190,"lor":190,"badmash":340}
+SIZE={k:v["size"] for k,v in rig.CHARS.items()}
 TIMES=["day","evening","night","dark","rain"]
 SHOTS=["push_in","pull_out","pan_left","pan_right","close_up","follow","still"]
-PROMPT=f"""You direct a 2D bird cartoon for children. Turn the story into JSON only:
-{{"title":str,"scenes":[{{"place":str,"time":str,"seconds":number,"camera":{{"shot":str,"who":str}},"shake":[[time,strength]],
+def prompt():
+    who="\n".join(f"  {k} = {v['name']}, {v['role']}" for k,v in rig.CHARS.items())
+    return f"""You write and direct a 2D bird cartoon for children. The input is an idea or a full script.
+If it is only an idea, first write a short kind story with a beginning, problem and ending. Never change the meaning of a full script.
+Reply with JSON only:
+{{"title":str,"script":str,
+"new_places":[{{"name":str,"sky":[hex,hex],"shapes":[shape]}}],"new_objects":[{{"name":str,"width":n,"height":n,"shapes":[shape]}}],
+"scenes":[{{"place":str,"time":str,"seconds":number,"camera":{{"shot":str,"who":str}},"shake":[[time,strength]],
 "objects":[{{"name":str,"x":number,"y":number,"layer":"back"|"front"}}],
 "actors":[{{"who":str,"action":str,"flip":bool,"path":[[time,x,y]],"from":number,"until":number,"air":bool}}]}}]}}
 Picture is 1280x720. path x,y is where the FEET are; the ground is y 590-660. Times are seconds from the start of that scene.
-Birds face right; use "flip":true to face left. To enter or leave, start or end x below -200 or above 1480.
+Birds face right; "flip":true faces left. To enter or leave, start or end x below -200 or above 1480.
 Use "air":true and action "fly" for flying. Add "scroll":260 to a scene in the sky.
+Use only the birds the story needs, at most 6 in one scene, not standing on top of each other.
+birds (who):
+{who}
 places: {list(backgrounds.PLACES)}   times: {TIMES}
-birds (who): {list(SIZE)}  (meena = mother Meena Chidya, khaond = her husband, zwe = son, lor = daughter, badmash = Badmash Khan the villain)
 actions: {list(rig.A)}
-objects: {list(objects.OBJECTS)}  (food_mat x640 y690 front; a cage is cage_back (back) plus cage_front (front) at the same x,y)
+objects: {list(objects.OBJECTS)}  (food_mat x640 y690 front; a cage is cage_back (back) plus cage_front (front) at the same x,y; object x,y is its bottom centre)
+Only if the story needs a place or object that is NOT in the lists, add it to new_places or new_objects and use that name.
+shape is one of: {{"type":"rect"|"ellipse","box":[x1,y1,x2,y2],"color":hex,"outline":hex}}, {{"type":"polygon","points":[[x,y]],"color":hex,"outline":hex}},
+{{"type":"line","points":[[x,y]],"color":hex,"width":n}}; places may also use {{"type":"tree","x":n,"y":n,"size":1}}, {{"type":"hill","y":n,"height":n,"color":hex}}, {{"type":"flowers","y":n}}.
+In a place, leave the ground (y 560-720) open for the birds. Object shapes use coordinates inside its own width and height.
 camera shots: {SHOTS} ("who" only for close_up and follow). shake strength 0 to 1, only for surprises.
-Scenes are 3 to 9 seconds. Use only the names listed above. Story:
+Scenes are 3 to 9 seconds. Input:
 """
 def ask(text):
     key=os.environ.get("GEMINI_API_KEY") or sys.exit("GEMINI_API_KEY is missing")
-    body=json.dumps({"contents":[{"parts":[{"text":PROMPT+text}]}],"generationConfig":{"responseMimeType":"application/json"}}).encode()
+    body=json.dumps({"contents":[{"parts":[{"text":prompt()+text}]}],"generationConfig":{"responseMimeType":"application/json"}}).encode()
     for model in MODELS:
         for attempt in (1,2,3):
             req=urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",body,
@@ -43,6 +55,7 @@ def num(v,lo,hi,d):
     except (TypeError,ValueError): return d
 def clean(story):
     """fix anything the model got wrong, so the video engine never crashes on it"""
+    recipes.save("places",story.get("new_places")); recipes.save("objects",story.get("new_objects"))
     scenes=[]
     for s in story.get("scenes",[]):
         sec=num(s.get("seconds"),2,12,5)
@@ -71,7 +84,8 @@ def clean(story):
             if isinstance(k,list) and len(k)==2: c["shake"].append([num(k[0],0,sec,0),num(k[1],0,1,.5)])
         scenes.append(c)
     if not scenes: sys.exit("The plan has no scenes.")
-    return {"title":str(story.get("title","story")),"scenes":scenes}
+    return {"title":str(story.get("title","story")),"script":str(story.get("script","")),"scenes":scenes}
 if __name__=="__main__":
-    plan=clean(ask(open(sys.argv[1],encoding="utf-8").read()))
+    idea=os.environ.get("IDEA","").strip()
+    plan=clean(ask(idea or open(sys.argv[1],encoding="utf-8").read()))
     json.dump(plan,open(sys.argv[2],"w"),indent=1,ensure_ascii=False)

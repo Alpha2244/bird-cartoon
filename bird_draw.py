@@ -37,11 +37,11 @@ def leaf(cx,cy,r,a):
 S=3; N=500
 def B(body,dk,lt,belly,wing,tail,beak="small",beakc=(250,165,35),bk=(1.0,1.0),head=(285,170,92,88),torso=(225,305,100,78),
       tailk="fan",crest=None,cc=(255,190,40),acc=(),iris=(95,55,30),lash=False,brow="soft",legc=(230,130,45),legl=45,neck=False,vc=(40,60,120),vd=(20,30,75),mc=(70,45,35)):
-    L={}; im=None; D=None
+    LAYERS={}; im=None; D=None
     def use(n):
         nonlocal im,D
-        if n not in L: L[n]=layer(N,N)
-        im=L[n]; D=ImageDraw.Draw(im)
+        if n not in LAYERS: LAYERS[n]=layer(N,N)
+        im=LAYERS[n]; D=ImageDraw.Draw(im)
     hx,hy,hr,hry=head; tx,ty,rx,ry=torso
     foot=ty+ry+legl
     def line(p,w,c=OUT): D.line(sc(p),fill=c,width=int(w*S),joint="curve")
@@ -104,15 +104,25 @@ def B(body,dk,lt,belly,wing,tail,beak="small",beakc=(250,165,35),bk=(1.0,1.0),he
         use("beak_upper")
         F(shape((P(-4,4),P(12,-18),P(46,-8),P(72,12)),(P(72,12),P(45,22),P(18,20),P(-4,4))),beakc,(215,115,25),(255,228,120))
     elif beak=="hook":
+        use("beak_lower")
         F(shape((P(0,20),P(8,48),P(32,46),P(42,26)),(P(42,26),P(24,24),P(12,22),P(0,20))),(75,55,60))
+        use("beak_upper")
         F(shape((P(-8,-6),P(30,-34),P(82,-10),P(62,46)),(P(62,46),P(56,14),P(30,18),P(-8,18))),beakc,(200,100,25),(255,235,140))
     elif beak=="duck":
+        use("beak_lower")
         F(shape((P(-8,8),P(15,36),P(65,34),P(84,16)),(P(84,16),P(50,18),P(15,16),P(-8,8))),(230,115,25))
+        use("beak_upper")
         F(shape((P(-10,0),P(15,-24),P(60,-4),P(92,8)),(P(92,8),P(82,24),P(30,20),P(-10,0))),beakc,(225,125,20),(255,225,110))
         for x in (44,56): F(circ(*P(x,2),3,3,10),(150,80,20),w=0)
     elif beak=="long":
+        use("beak_lower")
+        F(shape((P(-2,10),P(30,26),P(60,26),P(78,24)),(P(78,24),P(45,20),P(22,14),P(-2,10))),(75,55,60))
+        use("beak_upper")
         F(shape((P(-4,-6),P(45,-10),P(90,10),P(125,42)),(P(125,42),P(75,24),P(35,20),P(-4,16))),beakc,(120,80,40),(245,200,120))
     elif beak=="owl":
+        use("beak_lower")
+        F(shape((P(-8,8),P(-4,34),P(12,36),P(14,10)),(P(14,10),P(6,8),P(0,8),P(-8,8))),(130,80,45))
+        use("beak_upper")
         F(shape((P(-16,-14),P(10,-22),P(22,-6),P(2,34)),(P(2,34),P(-10,14),P(-18,0),P(-16,-14))),beakc,(200,110,20),(255,230,130))
     use("acc")
     if "turban" in acc:
@@ -164,5 +174,5 @@ def B(body,dk,lt,belly,wing,tail,beak="small",beakc=(250,165,35),bk=(1.0,1.0),he
     for i in range(5):
         a=W_(-22-i*17,8+i*9); b=W_(-42-i*17,30+i*8)
         line([a,((a[0]+b[0])/2-4,(a[1]+b[1])/2+2),b],3.2,lt+(230,))
-    return {n:i.resize((N,N),Image.LANCZOS) for n,i in L.items()}
+    return {n:i.resize((N,N),Image.LANCZOS) for n,i in LAYERS.items()}
 

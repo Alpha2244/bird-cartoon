@@ -1,7 +1,7 @@
 """story.json -> video.   python engine.py story.json out.mp4"""
 import json, math, random, subprocess, sys
 from PIL import Image, ImageDraw, ImageEnhance, ImageChops
-import backgrounds, objects, rig
+import backgrounds, objects, rig, recipes
 from camera import Camera
 W,H,FPS=1280,720,24
 birds={}; sized={}

@@ -1,22 +1,20 @@
-"""Meena's family and Badmash Khan in moving parts and plays actions.json on them."""
+"""All birds in moving parts and plays actions.json on them."""
 import json, math, os, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageChops, ImageEnhance
 
 from bird_draw import B,layer,sc,fill,circ,bez,shape,OUT,S
 N=500
 
-# ---- the family (same settings as the approved pictures) ----
-Y=((255,208,35),(232,145,15),(255,242,135),(255,246,195),(252,185,22),(248,160,18))
-def bird(*col,**k):
-    p=dict(head=(285,170,92,88),torso=(225,305,100,78),legl=45,iris=(95,55,30),lash=False); p.update(k)
-    return dict(parts=B(*col,**p),**{n:p[n] for n in ("head","torso","legl","iris","lash")})
-FAMILY={
- "meena": lambda: bird(*Y,head=(285,178,96,92),torso=(228,315,90,72),lash=True,acc=("dupatta",),crest=None,iris=(35,125,85),legl=38),
- "khaond":lambda: bird((255,170,30),(205,100,10),(255,215,100),(255,232,170),(230,130,15),(200,105,15),head=(285,162,94,90),torso=(225,305,108,86),vc=(125,35,45),vd=(80,15,30),acc=("vest","pakol","mustache","blush")),
- "zwe":   lambda: bird((255,215,50),(235,155,20),(255,245,150),(255,248,205),(250,190,30),(250,190,30),head=(272,212,102,96),torso=(232,345,68,56),bk=(.72,.72),tailk="stub",legl=26,crest="tuft",cc=(240,120,30),vc=(30,110,80),vd=(15,70,55),acc=("vest",)),
- "lor":   lambda: bird(*Y,head=(272,212,102,96),torso=(232,345,66,54),bk=(.72,.72),tailk="stub",legl=26,crest="curl",cc=(255,190,30),lash=True,acc=("flower",),iris=(35,125,85)),
- "badmash":lambda: bird((235,110,40),(175,60,20),(255,170,80),(255,215,140),(30,120,100),(25,95,90),tailk="long",crest="spikes",cc=(220,35,40),torso=(225,305,108,88),brow="angry",vc=(45,55,95),vd=(25,30,60),acc=("vest","mustache"),mc=(175,45,25),iris=(120,60,20)),
-}
+# ---- the characters come from characters/characters.json ----
+HERE=os.path.dirname(os.path.abspath(__file__))
+CHARS=json.load(open(os.path.join(HERE,'characters','characters.json')))
+def _tup(v): return tuple(_tup(x) for x in v) if isinstance(v,list) else v
+def load(key):
+    p=dict(head=(285,170,92,88),torso=(225,305,100,78),legl=45,iris=(95,55,30),lash=False)
+    p.update({k:_tup(v) for k,v in CHARS[key]["draw"].items()})
+    colours=[p.pop(k) for k in ("body","dk","lt","belly","wing","tail")]
+    return dict(parts=B(*colours,**p),body=colours[0],**{n:p[n] for n in ("head","torso","legl","iris","lash")})
+FAMILY={k:(lambda k=k: load(k)) for k in CHARS}
 
 def face(b,eyes,brows):
     """eyes and eyebrows are drawn fresh so they can change"""
@@ -34,7 +32,7 @@ def face(b,eyes,brows):
             fill(im,circ(ex+5,ey+3,w*.66*q,h*.64*q),b["iris"],None,None,0)
             fill(im,circ(ex+6,ey+4,w*.4*q,h*.4*q),(30,18,18),None,None,0)
             fill(im,circ(ex+11,ey-6,6.5,7.5),(255,255,255),None,None,0)
-            if eyes=="half": fill(im,shape(((ex-ww,ey),(ex-ww,ey-hh-8),(ex+ww,ey-hh-8),(ex+ww,ey)),((ex+ww,ey),(ex+8,ey+6),(ex-8,ey+6),(ex-ww,ey))),(255,196,45),None,None,3)
+            if eyes=="half": fill(im,shape(((ex-ww,ey),(ex-ww,ey-hh-8),(ex+ww,ey-hh-8),(ex+ww,ey)),((ex+ww,ey),(ex+8,ey+6),(ex-8,ey+6),(ex-ww,ey))),b["body"],None,None,3)
             else: line(bez((ex-ww,ey-6),(ex-ww*.6,ey-hh-6),(ex+ww*.6,ey-hh-6),(ex+ww,ey-6)),5.5)
             top=ey-hh
         if b["lash"] and eyes!="happy":
@@ -49,7 +47,7 @@ def face(b,eyes,brows):
         else: line(bez((ex-18,by+6),(ex-6,by-6),(ex+6,by-6),(ex+18,by+4)),6)
     return im.resize((N,N),Image.LANCZOS)
 
-A=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'actions.json')))["actions"]
+A=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'actions','actions.json')))["actions"]
 def val(keys,t,d=0.0):
     if not keys: return d
     if t<=keys[0][0]: return keys[0][1]

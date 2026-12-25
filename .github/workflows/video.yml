@@ -2,11 +2,15 @@ name: Make video
 on:
   workflow_dispatch:
     inputs:
+      idea:
+        description: "Your idea or short script (empty = use the story file)"
+        default: ""
       story:
         description: "Story file"
         default: story.txt
 permissions:
-  contents: read
+  contents: write
+concurrency: video
 jobs:
   video:
     runs-on: ubuntu-latest
@@ -22,9 +26,16 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           STORY: ${{ inputs.story }}
+          IDEA: ${{ inputs.idea }}
         run: python planner.py "$STORY" story.json
       - name: Draw the video
         run: python engine.py story.json video.mp4
+      - name: Keep new places and objects for later videos
+        run: |
+          git add assets
+          git diff --cached --quiet && exit 0
+          git -c user.name=video-bot -c user.email=video-bot@users.noreply.github.com commit -m "Add new places/objects"
+          git pull --rebase && git push
       - uses: actions/upload-artifact@v4
         if: always()
         with:
