@@ -1,0 +1,34 @@
+name: Make video
+on:
+  workflow_dispatch:
+    inputs:
+      story:
+        description: "Story file"
+        default: story.txt
+permissions:
+  contents: read
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install pillow
+      - name: Plan scenes with Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          STORY: ${{ inputs.story }}
+        run: python planner.py "$STORY" story.json
+      - name: Draw the video
+        run: python engine.py story.json video.mp4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: video
+          path: |
+            video.mp4
+            story.json

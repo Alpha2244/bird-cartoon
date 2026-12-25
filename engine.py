@@ -1,0 +1,84 @@
+"""story.json -> video.   python engine.py story.json out.mp4"""
+import json, math, random, subprocess, sys
+from PIL import Image, ImageDraw, ImageEnhance, ImageChops
+import backgrounds, objects, rig
+from camera import Camera
+W,H,FPS=1280,720,24
+birds={}; sized={}
+ALIAS={"idle":"stand","eat":"peck","shout":"talk","laugh":"talk"}
+def bird(who):
+    if who not in birds: birds[who]=rig.FAMILY[who]()
+    return birds[who]
+def picture(who,act,time,size,flip):
+    b=bird(who); im,floor=rig.frame(b,act,time)
+    key=(who,id(im),int(size),flip)
+    if key not in sized:
+        hy,hry=b["head"][1],b["head"][3]; ty,ry=b["torso"][1],b["torso"][3]
+        k=size/((ty+ry+b["legl"])-(hy-hry))
+        out=im.resize((int(im.width*k),int(im.height*k)),Image.LANCZOS)
+        sized[key]=(out.transpose(Image.FLIP_LEFT_RIGHT) if flip else out, floor*k)
+    return sized[key]
+def ease(t): t=max(0,min(1,t)); return t*t*(3-2*t)
+def where(keys,t):
+    """keys: [[time,x,y], ...]  x,y = feet"""
+    if t<=keys[0][0]: return keys[0][1],keys[0][2],False
+    for a,b in zip(keys,keys[1:]):
+        if a[0]<=t<=b[0]:
+            u=ease((t-a[0])/(b[0]-a[0])); return a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u,(a[1],a[2])!=(b[1],b[2])
+    return keys[-1][1],keys[-1][2],False
+def draw_actor(fr,a,t,n):
+    if t<a.get("from",0) or t>a.get("until",1e9): return
+    x,y,moving=where(a["path"],t); name=a.get("action","stand"); act=ALIAS.get(name,name); h=a["size"]
+    time=t-a.get("from",0)+(n*.13 if rig.A[act]["loop"] else 0)
+    im,floor=picture(a["who"],act,time,h,a.get("flip",False))
+    if name=="laugh": y-=abs(math.sin(t*11))*18
+    if act!="fly" and not a.get("air"):
+        sh=Image.new("RGBA",fr.size); ImageDraw.Draw(sh).ellipse([x-h*.32,y-h*.05,x+h*.32,y+h*.05],fill=(0,0,0,55)); fr.alpha_composite(sh)
+    fr.alpha_composite(im,(int(x-im.width/2),int(y-floor)))
+def render(story,out):
+    ff=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-",
+        "-c:v","libx264","-crf","19","-pix_fmt","yuv420p","-movflags","+faststart",out],stdin=subprocess.PIPE)
+    for si,sc in enumerate(story["scenes"]):
+        bg=backgrounds.make(sc["place"],sc.get("time","day"),sc.get("seed",si+1))
+        props=[(objects.OBJECTS[o["name"]](),o) for o in sc.get("objects",[])]
+        frames=int(sc["seconds"]*FPS)
+        cam=Camera(sc,where)
+        for f in range(frames):
+            t=f/FPS
+            if sc.get("scroll"):  # moving background for flying
+                tile=Image.new("RGBA",(W*2,H)); tile.paste(bg,(0,0)); tile.paste(bg.transpose(Image.FLIP_LEFT_RIGHT),(W,0))
+                off=int(t*sc["scroll"])%(W*2); fr=Image.new("RGBA",(W,H))
+                fr.paste(tile,(-off,0)); fr.paste(tile,(W*2-off,0))
+                d=ImageDraw.Draw(fr,"RGBA"); r=random.Random(9)
+                for i in range(9):
+                    cx=(r.uniform(0,1700)-t*sc["scroll"]*r.uniform(1.2,2.6))%1700-200; cy=r.uniform(30,520); k=r.uniform(.5,1.2)
+                    for ox,oy,q in ((0,10,32),(38,-8,46),(84,10,32)):
+                        d.ellipse([cx+(ox-q)*k,cy+(oy-q)*k,cx+(ox+q)*k,cy+(oy+q)*k],fill=(255,255,255,215))
+            else: fr=bg.copy()
+            actors=sc.get("actors",[])
+            def put(layer):
+                for im,o in props:
+                    if o.get("layer","back")==layer: fr.alpha_composite(im,(int(o["x"]-im.width/2),int(o["y"]-im.height)))
+            put("back")
+            for n,a in enumerate(actors):
+                if not a.get("front"): draw_actor(fr,a,t,n)
+            put("front")
+            for n,a in enumerate(actors):
+                if a.get("front"): draw_actor(fr,a,t,n)
+            img=fr.convert("RGB")
+            dk=sc.get("darken_at")
+            if dk is not None and t>dk:
+                k=ease((t-dk)/1.0)
+                img=Image.blend(img,ImageChops.multiply(img,Image.new("RGB",img.size,(120,95,170))),k)
+                # keep characters bright above the dark
+                top=Image.new("RGBA",(W,H))
+                for n,a in enumerate(actors): draw_actor(top,a,t,n)
+                img.paste(top,(0,0),top.getchannel("A").point(lambda v:int(v*.75)))
+            img=cam.apply(img,t,1/FPS)
+            fade=min(1,t/.3,(sc["seconds"]-t)/.3)
+            if fade<1: img=ImageEnhance.Brightness(img).enhance(max(0,fade))
+            ff.stdin.write(img.tobytes())
+    ff.stdin.close()
+    if ff.wait(): raise SystemExit("ffmpeg failed")
+if __name__=="__main__":
+    render(json.load(open(sys.argv[1])),sys.argv[2])
