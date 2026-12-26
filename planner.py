@@ -13,7 +13,7 @@ Reply with JSON only:
 {{"title":str,"script":str,
 "new_places":[{{"name":str,"sky":[hex,hex],"shapes":[shape]}}],"new_objects":[{{"name":str,"width":n,"height":n,"shapes":[shape]}}],
 "scenes":[{{"place":str,"time":str,"seconds":number,"camera":{{"shot":str,"who":str}},"shake":[[time,strength]],
-"objects":[{{"name":str,"x":number,"y":number,"layer":"back"|"front"}}],
+"objects":[{{"name":str,"x":number,"y":number,"layer":"back"|"front","from":number,"until":number,"wobble":bool}}],
 "actors":[{{"who":str,"action":str,"flip":bool,"path":[[time,x,y]],"from":number,"until":number,"air":bool}}]}}]}}
 Picture is 1280x720. path x,y is where the FEET are; the ground is y 590-660. Times are seconds from the start of that scene.
 Birds face right; "flip":true faces left. To enter or leave, start or end x below -200 or above 1480.
@@ -32,6 +32,8 @@ Only if the story needs a place or object that is NOT in the lists, add it to ne
 shape is one of: {{"type":"rect"|"ellipse","box":[x1,y1,x2,y2],"color":hex,"outline":hex}}, {{"type":"polygon","points":[[x,y]],"color":hex,"outline":hex}},
 {{"type":"line","points":[[x,y]],"color":hex,"width":n}}; places may also use {{"type":"tree","x":n,"y":n,"size":1}}, {{"type":"hill","y":n,"height":n,"color":hex}}, {{"type":"flowers","y":n}}.
 In a place, leave the ground (y 560-720) open for the birds. Object shapes use coordinates inside its own width and height.
+Eggs: to crack and hatch in one scene put nest_eggs (until 1.5), then nest_cracked_egg with "wobble" (from 1.5 until 3), then nest_hatching (from 3),
+all at the same x,y. A single egg: egg, egg_cracked, egg_hatching the same way.
 camera shots: {SHOTS} ("who" only for close_up and follow). shake strength 0 to 1, only for surprises.
 Scenes are 4 to 7 seconds. Input:
 """
@@ -79,6 +81,9 @@ def clean(story):
             if o.get("name") in objects.OBJECTS:
                 c["objects"].append({"name":o["name"],"x":num(o.get("x"),0,1280,640),"y":num(o.get("y"),0,720,660),
                                      "layer":"front" if o.get("layer")=="front" else "back"})
+                if o.get("wobble"): c["objects"][-1]["wobble"]=True
+                for k in ("from","until"):
+                    if o.get(k) is not None: c["objects"][-1][k]=num(o[k],0,sec,0 if k=="from" else sec)
         cam=s.get("camera") or {}
         shot=cam.get("shot") if cam.get("shot") in SHOTS else "push_in"
         c["camera"]={"shot":shot}

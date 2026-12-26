@@ -34,6 +34,9 @@ def lantern():
     d.rectangle([20,28,70,42],fill=L); d.rectangle([20,120,70,134],fill=L); return im
 OBJECTS={"food_mat":food_mat,"cage_back":cage_back,"cage_front":cage_front,"lantern":lantern}
 
+from things import THINGS
+OBJECTS.update(THINGS)
+
 # ready-made cut-out pictures: assets/things/<name>.png
 import glob, os
 for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),"assets","things","*.png"))):

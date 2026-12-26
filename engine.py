@@ -62,7 +62,12 @@ def render(story,out):
             actors=sc.get("actors",[])
             def put(layer):
                 for im,o in props:
-                    if o.get("layer","back")==layer: fr.alpha_composite(im,(int(o["x"]-im.width/2),int(o["y"]-im.height)))
+                    if o.get("layer","back")!=layer or not o.get("from",0)<=t<o.get("until",1e9): continue
+                    if o.get("wobble"):   # shaking egg
+                        w=Image.new("RGBA",(im.width+80,im.height+40)); w.paste(im,(40,40))
+                        w=w.rotate(9*math.sin(t*22)*(1 if int(t*2.5)%2==0 else .15),resample=Image.BICUBIC,center=(w.width/2,w.height))
+                        fr.alpha_composite(w,(int(o["x"]-w.width/2),int(o["y"]-w.height)))
+                    else: fr.alpha_composite(im,(int(o["x"]-im.width/2),int(o["y"]-im.height)))
             put("back")
             for n,a in enumerate(actors):
                 if not a.get("front"): draw_actor(fr,a,t,n)
