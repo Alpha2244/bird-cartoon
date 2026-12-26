@@ -50,6 +50,15 @@ def draw_actor(fr,a,t,n,talk=None):
     if "fly" not in parts and not a.get("air"):
         sh=Image.new("RGBA",fr.size); ImageDraw.Draw(sh).ellipse([x-h*.32,y-h*.05,x+h*.32,y+h*.05],fill=(0,0,0,55)); fr.alpha_composite(sh)
     fr.alpha_composite(im,(int(x-im.width/2),int(y-floor)))
+def snowy(bg):
+    """white ground and trees, colder sky"""
+    rgb=bg.convert("RGB"); r,g,b=rgb.split()
+    green=ImageChops.subtract(g,ImageChops.lighter(r,b)).point(lambda v:min(235,v*9))
+    gray=rgb.convert("L").point(lambda v:min(255,int(150+v*.6)))
+    white=Image.merge("RGB",(gray,gray,gray.point(lambda v:min(255,v+12))))
+    rgb=Image.composite(white,rgb,green)
+    rgb=Image.blend(rgb,ImageChops.multiply(rgb,Image.new("RGB",rgb.size,(195,210,240))),.45)
+    return rgb.convert("RGBA")
 def render(story,out):
     talks=[speech.Talk(sc) for sc in story["scenes"]]   # also makes scenes long enough for the lines
     final,out=out,out+".silent.mp4"
@@ -59,6 +68,7 @@ def render(story,out):
         sc=layout.arrange(sc,bird_width); talk=talks[si] if talks[si].lines else None
         bg=backgrounds.make(sc["place"],sc.get("time","day"),sc.get("seed",si+1))
         props=[(objects.OBJECTS[o["name"]](),o) for o in sc.get("objects",[])]
+        if sc.get("snow"): bg=snowy(bg)
         frames=int(sc["seconds"]*FPS)
         cam=Camera(sc,where,talk)
         for f in range(frames):
@@ -97,7 +107,6 @@ def render(story,out):
             put("held")
             img=fr.convert("RGB")
             if sc.get("snow"):
-                img=Image.blend(img,ImageChops.multiply(img,Image.new("RGB",img.size,(175,195,235))),.55)
                 d=ImageDraw.Draw(img,"RGBA"); r=random.Random(5)
                 for i in range(170):
                     k=r.uniform(.4,1.0); px=(r.uniform(0,W)+math.sin(t*1.3+i)*25*k)%W; py=(r.uniform(0,H)+t*90*k)%H

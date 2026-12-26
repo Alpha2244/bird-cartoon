@@ -141,7 +141,7 @@ def necklace():
     p.oval(104,127,5,6,(255,255,255),shade=False,line=0)
     for x,y in ((40,120),(180,95),(160,150),(62,45)):
         p.poly([(x,y-16),(x+4,y-4),(x+16,y),(x+4,y+4),(x,y+16),(x-4,y+4),(x-16,y),(x-4,y-4)],(255,255,220),shade=False,line=0)
-    return p.done()
+    return p.done().resize((132,102),Image.LANCZOS)
 
 THINGS={f.__name__:f for f in (necklace,egg,egg_cracked,egg_hatching,egg_broken,nest,nest_eggs,nest_cracked_egg,nest_hatching,
                                grain,worm,mango,water_pot,basket,net,gift)}
