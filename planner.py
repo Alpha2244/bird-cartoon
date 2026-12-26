@@ -1,8 +1,8 @@
 """story.txt -> story.json using Gemini.   python planner.py story.txt story.json"""
 import json, os, sys, time, urllib.request, urllib.error
-import backgrounds, objects, rig, places, pictures, recipes
+import backgrounds, objects, rig, places, pictures, recipes, creatures
 MODELS=["gemini-3.8-flash","gemini-3.6-flash","gemini-3.5-flash"]
-SIZE={k:v["size"] for k,v in rig.CHARS.items()}
+SIZE={**{k:v["size"] for k,v in rig.CHARS.items()},**creatures.SIZE}
 TIMES=["day","evening","night","dark","rain"]
 SHOTS=["push_in","pull_out","pan_left","pan_right","close_up","follow","still"]
 def prompt():
@@ -23,6 +23,7 @@ at least 4 different places when the story allows. Use only the birds the story 
 and keep their x positions at least 320 apart. Important objects must be big (at least 150 wide and tall) and stand where no bird covers them.
 birds (who):
 {who}
+animals and people (also used as "who"): {list(creatures.KINDS)}; they walk, talk, eat (peck), sleep, hop, scared, explain, point
 places: {list(backgrounds.PLACES)}   times: {TIMES}
 (places starting with art_ are painted pictures in a softer style; do not mix too many styles in one story)
 actions: {list(rig.A)}

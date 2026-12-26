@@ -1,7 +1,7 @@
 """story.json -> video.   python engine.py story.json out.mp4"""
 import json, math, random, subprocess, sys
 from PIL import Image, ImageDraw, ImageEnhance, ImageChops
-import backgrounds, objects, rig, places, pictures, recipes, layout
+import backgrounds, objects, rig, places, pictures, recipes, layout, creatures
 from camera import Camera
 W,H,FPS=1280,720,24
 birds={}; sized={}
@@ -10,11 +10,16 @@ def bird(who):
     if who not in birds: birds[who]=rig.FAMILY[who]()
     return birds[who]
 def picture(who,act,time,size,flip):
-    b=bird(who); im,floor=rig.frame(b,act,time)
-    key=(who,id(im),int(size),flip)
+    animal=who in creatures.KINDS
+    if animal:
+        n=round(time*24); im=creatures.frame(who,act,n); floor=creatures.FLOOR; key=(who,act,n,int(size),flip)
+    else:
+        b=bird(who); im,floor=rig.frame(b,act,time); key=(who,id(im),int(size),flip)
     if key not in sized:
-        hy,hry=b["head"][1],b["head"][3]; ty,ry=b["torso"][1],b["torso"][3]
-        k=size/((ty+ry+b["legl"])-(hy-hry))
+        if animal: k=size/(creatures.FLOOR-creatures.top(who))
+        else:
+            hy,hry=b["head"][1],b["head"][3]; ty,ry=b["torso"][1],b["torso"][3]
+            k=size/((ty+ry+b["legl"])-(hy-hry))
         out=im.resize((int(im.width*k),int(im.height*k)),Image.LANCZOS)
         sized[key]=(out.transpose(Image.FLIP_LEFT_RIGHT) if flip else out, floor*k)
     return sized[key]
@@ -32,7 +37,7 @@ def where(keys,t):
 def draw_actor(fr,a,t,n):
     if t<a.get("from",0) or t>a.get("until",1e9): return
     x,y,moving=where(a["path"],t); name=a.get("action","stand"); act=ALIAS.get(name,name); h=a["size"]
-    time=t-a.get("from",0)+(n*.13 if rig.A[act]["loop"] else 0)
+    time=t-a.get("from",0)+(n*.13 if rig.A[act]["loop"] or a["who"] in creatures.KINDS else 0)
     im,floor=picture(a["who"],act,time,h,a.get("flip",False))
     if name=="laugh": y-=abs(math.sin(t*11))*18
     if act!="fly" and not a.get("air"):

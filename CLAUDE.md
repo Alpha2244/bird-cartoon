@@ -6,5 +6,6 @@ The user writes simple English / Pashto and gives only an idea. Claude does the 
 4. `python planner.py stories/<name>.json story.json && python engine.py story.json video.mp4` (needs pillow, ffmpeg).
 5. Send video.mp4, plus the lines from assets/CREDITS_vecteezy.txt for pictures used.
 Story objects are in things.py (nest, eggs, food, net, gift); objects take from/until/wobble.
+Moving animals/people/snakes are in creatures.py (used as actors). For a new one, add it there with moving parts; the user wants every living thing to move.
 Speaking actions: talk, explain, point, shrug. No voices/sound yet.
 The "Make video" workflow (Gemini) still works if the user wants to use GitHub alone.
