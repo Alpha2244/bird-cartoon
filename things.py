@@ -5,14 +5,19 @@ OUT=(70,40,30,255); K=3
 class Pen:
     def __init__(s,w,h): s.w,s.h=w,h; s.im=Image.new("RGBA",(w*K,h*K))
     def _paint(s,mask,col,shade=True,line=3):
-        m=mask
+        box=mask.getbbox()
+        if not box: return
+        x0,y0=max(0,box[0]-40),max(0,box[1]-40)
+        box=(x0,y0,min(mask.width,box[2]+40),min(mask.height,box[3]+40))
+        m=mask.crop(box); im=s.im.crop(box)   # only work on the shape itself: much faster
         if line:
-            big=m.filter(ImageFilter.MaxFilter(line*K//2*2+1)); s.im.paste(OUT,(0,0),big)
-        s.im.paste(tuple(col)+(255,),(0,0),m)
+            im.paste(OUT,(0,0),m.filter(ImageFilter.MaxFilter(line*K//2*2+1)))
+        im.paste(tuple(col)+(255,),(0,0),m)
         if shade:   # soft shadow below right, soft light above left
             for dx,dy,c,a in ((-12,-12,(60,20,60),80),(12,12,(255,255,230),110)):
                 e=ImageChops.subtract(m,ImageChops.offset(m,dx*K//2,dy*K//2)).filter(ImageFilter.GaussianBlur(3*K))
-                e=ImageChops.multiply(e,m).point(lambda v:v*a//255); s.im.paste(c+(255,),(0,0),e)
+                e=ImageChops.multiply(e,m).point(lambda v:v*a//255); im.paste(c+(255,),(0,0),e)
+        s.im.paste(im,box[:2])
     def poly(s,pts,col,**k):
         m=Image.new("L",s.im.size); ImageDraw.Draw(m).polygon([(x*K,y*K) for x,y in pts],fill=255); s._paint(m,col,**k)
     def oval(s,x,y,rx,ry,col,**k):

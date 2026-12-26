@@ -11,6 +11,19 @@ def turn(im,deg,pivot,dx=0,dy=0):   # positive = clockwise
     if deg: im=im.rotate(-deg,resample=Image.BICUBIC,center=pivot)
     if dx or dy: im=im.transform(im.size,Image.AFFINE,(1,0,-dx,0,1,-dy),Image.BICUBIC)
     return im
+@functools.lru_cache(None)
+def quad_face(mouth,shut,sleeping):
+    p=Pen(W,H); eyes(p,437,165,16,shut,48)
+    if mouth: p.oval(495,240,22,4+mouth*3.5,(130,40,45),shade=False,line=2)
+    elif not sleeping: p.line([(478,240),(495,247),(512,240)],w=3)
+    return p.done()
+@functools.lru_cache(None)
+def person_face(mouth,shut,mustache):
+    p=Pen(W,H); eyes(p,310,132,13,shut,40)
+    if mustache: p.poly([(300,166),(340,160),(385,168),(382,178),(340,172),(305,180)],(70,45,30))
+    if mouth: p.oval(342,185,17,3+mouth*3.3,(130,40,45),shade=False,line=2)
+    else: p.line([(328,184),(342,190),(357,184)],w=3)
+    return p.done()
 def eyes(p,x,y,r,shut,gap=None):
     for ex in (x,x+(gap or r*2.2)):
         if shut: p.line([(ex-r,y),(ex,y+r*.7),(ex+r,y)],w=4)
@@ -84,10 +97,7 @@ def quad(name,act,t):
         if i==1 and front is not None: ang=front
         put(turn(im,0 if act=="sleep" else ang,(x,310),dx,lift))
     # head with its own face
-    h=q["head"].copy(); p=Pen(W,H); eyes(p,437,165,16,shut,48)
-    if mouth>.05: p.oval(495,240,22,4+mouth*14,(130,40,45),shade=False,line=2)
-    elif act!="sleep": p.line([(478,240),(495,247),(512,240)],w=3)
-    h.alpha_composite(p.done())
+    h=q["head"].copy(); h.alpha_composite(quad_face(round(max(0,mouth)*4) if mouth>.05 else 0,shut,act=="sleep"))
     put(turn(h,head,(385,250),dx,base+hy))
     if a.get("shine"):
         d=ImageDraw.Draw(out)
@@ -165,11 +175,7 @@ def person(name,act,t):
     put(turn(q["arms"][0],arms[0],(320,220),dx-12,bob))
     put(turn(q["legs"][0],-legs,(300,320),dx,lift)); put(turn(q["legs"][1],legs,(340,320),dx,lift))
     put(turn(q["body"],0,(320,270),dx,bob))
-    h=q["head"].copy(); p=Pen(W,H); eyes(p,310,132,13,shut,40)
-    if a.get("mustache"): p.poly([(300,166),(340,160),(385,168),(382,178),(340,172),(305,180)],(70,45,30))
-    if mouth>.05: p.oval(342,185,17,3+mouth*13,(130,40,45),shade=False,line=2)
-    else: p.line([(328,184),(342,190),(357,184)],w=3)
-    h.alpha_composite(p.done())
+    h=q["head"].copy(); h.alpha_composite(person_face(round(max(0,mouth)*4) if mouth>.05 else 0,shut,bool(a.get("mustache"))))
     put(turn(h,head,(320,200),dx,bob))
     put(turn(q["arms"][1],arms[1],(320,220),dx+6,bob))
     return out
