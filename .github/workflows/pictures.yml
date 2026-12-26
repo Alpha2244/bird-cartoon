@@ -1,0 +1,31 @@
+name: Get pictures
+on:
+  push:
+    branches: [main]
+    paths: [wanted.txt]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: video
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Download from Vecteezy
+        env:
+          VECTEEZY_ACCOUNT_ID: ${{ secrets.VECTEEZY_ACCOUNT_ID }}
+          VECTEEZY_API_KEY: ${{ secrets.VECTEEZY_API_KEY }}
+        run: python getpics.py
+      - name: Keep the pictures
+        if: always()
+        run: |
+          git add assets
+          git diff --cached --quiet && exit 0
+          git -c user.name=picture-bot -c user.email=picture-bot@users.noreply.github.com commit -m "Add pictures from Vecteezy"
+          git pull --rebase && git push

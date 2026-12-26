@@ -22,3 +22,9 @@ Give an idea or a script, get a bird cartoon video.
 If a story needs a new place or object, Gemini describes it with simple shapes. It is saved in `assets/` and used again. These look simpler than the built-in ones.
 
 No voice or sound yet.
+
+## From chat
+Tell Claude your idea. See CLAUDE.md.
+
+## Pictures from Vecteezy
+Add secrets VECTEEZY_ACCOUNT_ID and VECTEEZY_API_KEY, then list pictures in wanted.txt (see the top of that file).

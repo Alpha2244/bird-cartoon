@@ -1,0 +1,9 @@
+# How to make a video from chat
+The user writes simple English / Pashto and gives only an idea. Claude does the rest.
+1. `git pull` (the bots commit new assets).
+2. Write the scene plan yourself as `stories/<name>.json` (format: the prompt() text in planner.py). ~40 s per part.
+3. Missing place or object: use what exists, or add lines to `wanted.txt`, push, then pull the pictures GitHub downloaded.
+4. `python planner.py stories/<name>.json story.json && python engine.py story.json video.mp4` (needs pillow, ffmpeg).
+5. Send video.mp4, plus the lines from assets/CREDITS_vecteezy.txt for pictures used.
+Speaking actions: talk, explain, point, shrug. No voices/sound yet.
+The "Make video" workflow (Gemini) still works if the user wants to use GitHub alone.

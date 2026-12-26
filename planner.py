@@ -26,6 +26,7 @@ birds (who):
 places: {list(backgrounds.PLACES)}   times: {TIMES}
 (places starting with art_ are painted pictures in a softer style; do not mix too many styles in one story)
 actions: {list(rig.A)}
+(for speaking use talk, explain = telling something with wing gestures, point = showing something ahead, shrug = not knowing; listeners stand)
 objects: {list(objects.OBJECTS)}  (food_mat x640 y690 front; a cage is cage_back (back) plus cage_front (front) at the same x,y; object x,y is its bottom centre)
 Only if the story needs a place or object that is NOT in the lists, add it to new_places or new_objects and use that name.
 shape is one of: {{"type":"rect"|"ellipse","box":[x1,y1,x2,y2],"color":hex,"outline":hex}}, {{"type":"polygon","points":[[x,y]],"color":hex,"outline":hex}},
@@ -90,5 +91,7 @@ def clean(story):
     return {"title":str(story.get("title","story")),"script":str(story.get("script","")),"scenes":scenes}
 if __name__=="__main__":
     idea=os.environ.get("IDEA","").strip()
-    plan=clean(ask(idea or open(sys.argv[1],encoding="utf-8").read()))
+    if not idea and sys.argv[1].endswith(".json"):   # scenes already written (by Claude): no Gemini needed
+        plan=clean(json.load(open(sys.argv[1],encoding="utf-8")))
+    else: plan=clean(ask(idea or open(sys.argv[1],encoding="utf-8").read()))
     json.dump(plan,open(sys.argv[2],"w"),indent=1,ensure_ascii=False)

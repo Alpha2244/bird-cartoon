@@ -1,0 +1,4 @@
+# Pictures to download from Vecteezy. One per line:
+#   bg  name = search words        (background)
+#   obj name = search words        (object with no background)
+# Add " #2" at the end to take the 2nd search result instead of the 1st.

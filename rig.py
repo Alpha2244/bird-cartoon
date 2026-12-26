@@ -93,7 +93,7 @@ def pose(b,action,time):
     wpiv=(tx+2+5*rx/100+OX,ty-25+5*rx/100+OY)
     wn=ch("wing_near","rot")
     if "wing_far" in a:   # second wing, only seen when the wings open
-        put(upper(move(dim(canvas(p["wing_near"])),ch("wing_far","rot"),wpiv,dx=34,dy=-22)))
+        put(upper(move(dim(canvas(p["wing_near"])),ch("wing_far","rot"),wpiv,dx=34+ch("wing_far","x")*H,dy=-22+ch("wing_far","y")*H)))
     put(upper(move(canvas(p["tail"]),ch("tail","rot"),(tx-rx+30+OX,ty+OY+5))))
     air=max(0,-bdy)
     for leg,x in (("leg_far",tx-28),("leg_near",tx+22)):
@@ -116,7 +116,7 @@ def pose(b,action,time):
     put(headpart(canvas(p["beak_upper"])))
     if "acc" in p: put(headpart(canvas(p["acc"])))
     if "body_top" in p: put(upper(canvas(p["body_top"])))
-    put(upper(move(canvas(p["wing_near"]),wn,wpiv)))
+    put(upper(move(canvas(p["wing_near"]),wn,wpiv,ch("wing_near","x")*H,ch("wing_near","y")*H)))
     for e in a.get("effects",[]):
         fx=Image.new("RGBA",(CW,CH)); d=ImageDraw.Draw(fx)
         def drop(x,y,r):
