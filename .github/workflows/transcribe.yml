@@ -1,0 +1,21 @@
+name: Transcribe (temporary)
+on:
+  push:
+    branches: [transcribe-temp]
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install faster-whisper
+      - run: python tr.py
+      - run: |
+          git add words.txt
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -m words
+          git push
