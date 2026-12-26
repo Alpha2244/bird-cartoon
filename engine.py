@@ -1,7 +1,7 @@
 """story.json -> video.   python engine.py story.json out.mp4"""
 import json, math, random, subprocess, sys
 from PIL import Image, ImageDraw, ImageEnhance, ImageChops
-import backgrounds, objects, rig, places, pictures, recipes, layout, creatures
+import backgrounds, objects, rig, places, pictures, recipes, layout, creatures, speech
 from camera import Camera
 W,H,FPS=1280,720,24
 birds={}; sized={}
@@ -9,12 +9,12 @@ ALIAS={"idle":"stand","eat":"peck","shout":"talk","laugh":"talk"}
 def bird(who):
     if who not in birds: birds[who]=rig.FAMILY[who]()
     return birds[who]
-def picture(who,act,time,size,flip):
+def picture(who,act,time,size,flip,mouth=None):
     animal=who in creatures.KINDS
     if animal:
-        n=round(time*24); im=creatures.frame(who,act,n); floor=creatures.FLOOR; key=(who,act,n,int(size),flip)
+        n=round(time*24); im=creatures.frame(who,act,n,mouth); floor=creatures.FLOOR; key=(who,act,n,mouth,int(size),flip)
     else:
-        b=bird(who); im,floor=rig.frame(b,act,time); key=(who,id(im),int(size),flip)
+        b=bird(who); im,floor=rig.frame(b,act,time,mouth); key=(who,id(im),int(size),flip)
     if key not in sized:
         if animal: k=size/(creatures.FLOOR-creatures.top(who))
         else:
@@ -34,20 +34,24 @@ def where(keys,t):
         if a[0]<=t<=b[0]:
             u=ease((t-a[0])/(b[0]-a[0])); return a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u,(a[1],a[2])!=(b[1],b[2])
     return keys[-1][1],keys[-1][2],False
-def draw_actor(fr,a,t,n):
+def draw_actor(fr,a,t,n,talk=None):
     if t<a.get("from",0) or t>a.get("until",1e9): return
-    x,y,moving=where(a["path"],t); name=a.get("action","stand"); act=ALIAS.get(name,name); h=a["size"]
+    x,y,moving=where(a["path"],t); name=a.get("action","stand"); h=a["size"]; mouth=None
+    if talk is not None: name,mouth=talk.now(a,name,t)
+    act=ALIAS.get(name,name)
     time=t-a.get("from",0)+(n*.13 if rig.A[act]["loop"] or a["who"] in creatures.KINDS else 0)
-    im,floor=picture(a["who"],act,time,h,a.get("flip",False))
+    im,floor=picture(a["who"],act,time,h,a.get("flip",False),mouth)
     if name=="laugh": y-=abs(math.sin(t*11))*18
     if act!="fly" and not a.get("air"):
         sh=Image.new("RGBA",fr.size); ImageDraw.Draw(sh).ellipse([x-h*.32,y-h*.05,x+h*.32,y+h*.05],fill=(0,0,0,55)); fr.alpha_composite(sh)
     fr.alpha_composite(im,(int(x-im.width/2),int(y-floor)))
 def render(story,out):
+    talks=[speech.Talk(sc) for sc in story["scenes"]]   # also makes scenes long enough for the lines
+    final,out=out,out+".silent.mp4"
     ff=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-",
         "-c:v","libx264","-crf","19","-pix_fmt","yuv420p","-movflags","+faststart",out],stdin=subprocess.PIPE)
     for si,sc in enumerate(story["scenes"]):
-        sc=layout.arrange(sc,bird_width)
+        sc=layout.arrange(sc,bird_width); talk=talks[si] if talks[si].lines else None
         bg=backgrounds.make(sc["place"],sc.get("time","day"),sc.get("seed",si+1))
         props=[(objects.OBJECTS[o["name"]](),o) for o in sc.get("objects",[])]
         frames=int(sc["seconds"]*FPS)
@@ -75,10 +79,10 @@ def render(story,out):
                     else: fr.alpha_composite(im,(int(o["x"]-im.width/2),int(o["y"]-im.height)))
             put("back")
             for n,a in enumerate(actors):
-                if not a.get("front"): draw_actor(fr,a,t,n)
+                if not a.get("front"): draw_actor(fr,a,t,n,talk)
             put("front")
             for n,a in enumerate(actors):
-                if a.get("front"): draw_actor(fr,a,t,n)
+                if a.get("front"): draw_actor(fr,a,t,n,talk)
             img=fr.convert("RGB")
             dk=sc.get("darken_at")
             if dk is not None and t>dk:
@@ -86,7 +90,7 @@ def render(story,out):
                 img=Image.blend(img,ImageChops.multiply(img,Image.new("RGB",img.size,(120,95,170))),k)
                 # keep characters bright above the dark
                 top=Image.new("RGBA",(W,H))
-                for n,a in enumerate(actors): draw_actor(top,a,t,n)
+                for n,a in enumerate(actors): draw_actor(top,a,t,n,talk)
                 img.paste(top,(0,0),top.getchannel("A").point(lambda v:int(v*.75)))
             img=cam.apply(img,t,1/FPS)
             fade=min(1,t/.3,(sc["seconds"]-t)/.3)
@@ -94,5 +98,6 @@ def render(story,out):
             ff.stdin.write(img.tobytes())
     ff.stdin.close()
     if ff.wait(): raise SystemExit("ffmpeg failed")
+    speech.add_sound(out,final,story["scenes"],talks)
 if __name__=="__main__":
     render(json.load(open(sys.argv[1])),sys.argv[2])

@@ -1,0 +1,9 @@
+{
+ "meena": ["f",0,0], "lor": ["f",45,8], "chidya_gull": ["f",18,3], "spina_tror": ["f",-18,-6], "toti_gull": ["f",30,12],
+ "mor_rani": ["f",-8,-8], "zarmeena": ["f",38,6], "chidya_gull_child": ["f",55,8], "spina_tror_child": ["f",62,5], "toti_gull_child": ["f",50,14],
+ "khaond": ["m",0,0], "zwe": ["m",55,8], "kaka": ["m",-12,3], "lalu": ["m",22,8], "lala": ["m",-22,-10], "badmash": ["m",-38,-8],
+ "tor_gull": ["m",10,6], "spin_mula": ["m",-28,-18], "olu_ustad": ["m",-18,-12], "baz_tra": ["m",-30,0], "spin_khan": ["m",28,10],
+ "anti": ["m",16,14], "khor": ["m",6,0], "tor_gull_child": ["m",48,10], "olu_ustad_child": ["m",62,4], "spin_khan_child": ["m",70,8],
+ "man": ["m",-8,0], "hunter": ["m",-26,-4], "boy": ["m",50,6], "golden_cow": ["f",-20,-12], "cow": ["f",-35,-15], "goat": ["m",35,0],
+ "cat": ["f",60,0], "dog": ["m",-10,10], "snake": ["m",-15,-22], "cobra": ["m",-40,-20]
+}

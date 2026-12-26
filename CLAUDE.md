@@ -7,5 +7,6 @@ The user writes simple English / Pashto and gives only an idea. Claude does the 
 5. Send video.mp4, plus the lines from assets/CREDITS_vecteezy.txt for pictures used.
 Story objects are in things.py (nest, eggs, food, net, gift); objects take from/until/wobble.
 Moving animals/people/snakes are in creatures.py (used as actors). For a new one, add it there with moving parts; the user wants every living thing to move.
-Speaking actions: talk, explain, point, shrug. No voices/sound yet.
+Speaking actions: talk, explain, point, shrug.
+Voices: put "lines" (Pashto text) in the scenes of `stories/<name>.json`, commit and push; the "Make voices" workflow saves mp3s in voices/; wait, `git pull`, then render. Voice per character: characters/voices.json.
 The "Make video" workflow (Gemini) still works if the user wants to use GitHub alone.

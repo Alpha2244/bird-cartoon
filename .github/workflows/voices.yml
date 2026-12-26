@@ -1,0 +1,27 @@
+name: Make voices
+on:
+  push:
+    branches: [main]
+    paths: ["stories/**", "characters/voices.json", "voice.py", ".github/workflows/voices.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: video
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install edge-tts
+      - run: python voice.py
+      - name: Keep the voices
+        if: always()
+        run: |
+          git add voices
+          git diff --cached --quiet && exit 0
+          git -c user.name=voice-bot -c user.email=voice-bot@users.noreply.github.com commit -m "Add voices"
+          git pull --rebase && git push

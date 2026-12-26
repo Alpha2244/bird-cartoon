@@ -74,7 +74,7 @@ def quad_parts(name):
         if a.get("beard"): p.poly([(470,252),(515,252),(488,300)],(245,235,215))
     return dict(far=[leg(205,dark),leg(355,dark)],near=[leg(170,c),leg(325,c)],tail=part(tail),body=part(body),head=part(head))
 
-def quad(name,act,t):
+def quad(name,act,t,talk=None):
     a=ANIMALS[name]; q=quad_parts(name); s=math.sin
     bob=s(t*TAU*.5)*2; head=s(t*TAU*.4)*3; tail=s(t*TAU*.6)*10; legs=[0,0]; hy=0; mouth=0; shut=(t%3)>2.85; lift=0; dx=0
     if act=="walk": w=s(t*TAU*1.3); legs=[w*24,-w*24]; bob=-abs(s(t*TAU*1.3))*7; head=w*5; tail=w*18
@@ -86,6 +86,7 @@ def quad(name,act,t):
     elif act=="peck": head=38+s(t*TAU*2.5)*6; hy=18; mouth=max(0,s(t*TAU*2.5))*.5
     elif act=="sleep": head=26; hy=40; bob=40+s(t*TAU*.35)*3; shut=True; tail=0
     elif act=="scared": dx=s(t*TAU*9)*5; head=-12; tail=-30; mouth=.8; shut=False
+    if talk is not None: mouth=talk
     out=Image.new("RGBA",(W,H)); put=out.alpha_composite
     base=bob+lift
     for im,x,ang in zip(q["far"],(205,355),(legs[1],legs[0])):
@@ -108,7 +109,7 @@ def quad(name,act,t):
 
 # ---------------- snake ----------------
 SNAKES={"snake":dict(size=190,body=(90,175,70),belly=(215,225,110)),"cobra":dict(size=240,body=(150,105,60),belly=(235,205,130),hood=True)}
-def snake(name,act,t):
+def snake(name,act,t,talk=None):
     a=SNAKES[name]; K=2; im=Image.new("RGBA",(W*K,H*K)); d=ImageDraw.Draw(im); s=math.sin
     speed={"walk":1.4,"scared":3.0,"sleep":0.05}.get(act,.45); amp=30 if act=="walk" else 20
     pts=[]
@@ -156,7 +157,7 @@ def person_parts(name):
         p.oval(320,83,72,36,a["hat"]); p.oval(322,100,80,13,dk(a["hat"]))
         p.oval(372,150,13,11,(235,165,125),shade=False,line=2)
     return dict(legs=[leg(300,dk(a["pant"])),leg(340,a["pant"])],arms=[arm(dk(a["shirt"])),arm(a["shirt"])],body=part(body),head=part(head))
-def person(name,act,t):
+def person(name,act,t,talk=None):
     a=PEOPLE[name]; q=person_parts(name); s=math.sin
     legs=0; arms=[s(t*TAU*.4)*4,-s(t*TAU*.4)*4]; head=s(t*TAU*.35)*3; bob=s(t*TAU*.5)*2; mouth=0; shut=(t%3)>2.85; dx=0
     if act=="walk": w=s(t*TAU*1.2); legs=w*24; arms=[w*30,-w*30]; bob=-abs(w)*8
@@ -170,6 +171,7 @@ def person(name,act,t):
     elif act=="sleep": head=22; shut=True; arms=[0,0]
     elif act=="scared": dx=s(t*TAU*9)*5; arms=[150,-150]; mouth=1; shut=False
     elif act=="cry": arms=[-125,-135]; head=14; shut=True; mouth=.5+s(t*TAU*3)*.3
+    if talk is not None: mouth=talk
     out=Image.new("RGBA",(W,H)); put=out.alpha_composite
     lift=bob if act=="hop" else 0
     put(turn(q["arms"][0],arms[0],(320,220),dx-12,bob))
@@ -183,9 +185,9 @@ def person(name,act,t):
 KINDS={**{n:(quad,v) for n,v in ANIMALS.items()},**{n:(snake,v) for n,v in SNAKES.items()},**{n:(person,v) for n,v in PEOPLE.items()}}
 SIZE={n:v["size"] for n,(f,v) in KINDS.items()}
 @functools.lru_cache(maxsize=600)
-def frame(name,action,k):
+def frame(name,action,k,talk=None):
     """frame number k (24 per second)"""
-    return KINDS[name][0](name,action,k/24)
+    return KINDS[name][0](name,action,k/24,talk)
 @functools.lru_cache(None)
 def top(name):
     return frame(name,"stand",0).getbbox()[1]

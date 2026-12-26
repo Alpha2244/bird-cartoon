@@ -1,0 +1,401 @@
+{
+ "title": "voice samples",
+ "scenes": [
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "meena",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "lor",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "chidya_gull",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "spina_tror",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "toti_gull",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "mor_rani",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "zarmeena",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "chidya_gull_child",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "spina_tror_child",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "toti_gull_child",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "khaond",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "zwe",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "kaka",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "lalu",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "lala",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "badmash",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "tor_gull",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "spin_mula",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "olu_ustad",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "baz_tra",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "spin_khan",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "anti",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "khor",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "tor_gull_child",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "olu_ustad_child",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "spin_khan_child",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "man",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "hunter",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "boy",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "golden_cow",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "cow",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "goat",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "cat",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "dog",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "snake",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  },
+  {
+   "place": "meadow",
+   "seconds": 4,
+   "lines": [
+    {
+     "who": "cobra",
+     "text": "سلام ماشومانو! نن به یوه ښکلې کیسه واورو."
+    }
+   ],
+   "actors": []
+  }
+ ]
+}

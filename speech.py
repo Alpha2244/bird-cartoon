@@ -1,0 +1,41 @@
+"""Plays the spoken lines: scene timing, mouth movement from loudness, and the sound track."""
+import array, math, os, subprocess, wave
+import voice
+RATE=24000; FPS=24; SPEAKING=("talk","explain","point","shrug","shout","laugh")
+def pcm(file):
+    raw=subprocess.run(["ffmpeg","-v","error","-i",file,"-f","s16le","-ac","1","-ar",str(RATE),"-"],capture_output=True,check=True).stdout
+    return array.array("h",raw)
+class Talk:
+    def __init__(s,scene):
+        s.lines=[]; end=0.0
+        for l in sorted(scene.get("lines") or [],key=lambda l:l.get("at",0)):
+            file=voice.path(l["who"],l["text"].strip())
+            if not os.path.exists(file): raise SystemExit(f"No voice yet for {l['who']}: push the story, let 'Make voices' run, then git pull.")
+            data=pcm(file); step=RATE//FPS
+            loud=[math.sqrt(sum(v*v for v in data[i:i+step])/max(1,len(data[i:i+step]))) for i in range(0,len(data),step)]
+            top=sorted(loud)[int(len(loud)*.9)] or 1
+            start=max(float(l.get("at",.3)),end+.25 if s.lines else .2)
+            end=start+len(data)/RATE
+            s.lines.append(dict(who=l["who"],action=l.get("action"),start=start,end=end,data=data,
+                                mouth=[round(min(1,v/top)*5)/5*.8 for v in loud]))
+        if s.lines: scene["seconds"]=max(scene["seconds"],end+.4)
+    def now(s,actor,action,t):
+        """what this actor does at time t -> (action, mouth opening)"""
+        for l in s.lines:
+            if l["who"]==actor["who"] and l["start"]<=t<l["end"]:
+                if action in SPEAKING or action=="stand": action=l["action"] or (action if action!="stand" else "talk")
+                return action,l["mouth"][min(len(l["mouth"])-1,int((t-l["start"])*FPS))]
+        return ("stand" if action in SPEAKING else action),(0.0 if action in SPEAKING or action in ("stand","walk") else None)
+def add_sound(video,out,scenes,talks):
+    if not any(t.lines for t in talks): os.replace(video,out); return
+    lengths=[int(sc["seconds"]*FPS)*RATE//FPS for sc in scenes]
+    track=array.array("h",bytes(2*sum(lengths))); at=0
+    for n,talk in zip(lengths,talks):
+        for l in talk.lines:
+            i=at+int(l["start"]*RATE); part=l["data"][:max(0,len(track)-i)]
+            for j,v in enumerate(part): track[i+j]=max(-32768,min(32767,track[i+j]+v))
+        at+=n
+    wav=out+".wav"
+    with wave.open(wav,"wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(track.tobytes())
+    subprocess.run(["ffmpeg","-v","error","-y","-i",video,"-i",wav,"-c:v","copy","-c:a","aac","-b:a","160k","-movflags","+faststart",out],check=True)
+    os.remove(wav); os.remove(video)

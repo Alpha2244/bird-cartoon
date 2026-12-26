@@ -73,7 +73,7 @@ def move(im,rot=0,pivot=(0,0),dx=0,dy=0,sx=1,sy=1,anchor=None):
 def dim(im,k=.78):
     out=ImageEnhance.Brightness(im.convert("RGB")).enhance(k).convert("RGBA"); out.putalpha(im.getchannel("A")); return out
 
-def pose(b,action,time):
+def pose(b,action,time,mouth=None):
     """one frame of `action` at `time` seconds, on a 700x700 transparent canvas; feet line at b['floor']"""
     a=A[action]; t=(time/a["seconds"])%1.0 if a["loop"] else min(1.0,time/a["seconds"])
     p=b["parts"]; hx,hy,hr,hry=b["head"]; tx,ty,rx,ry=b["torso"]
@@ -106,7 +106,7 @@ def pose(b,action,time):
     key=(eyes,brows)
     if key not in b.setdefault("faces",{}): b["faces"][key]=face(b,eyes,brows)
     put(headpart(canvas(b["faces"][key])))
-    op=val(a.get("beak_lower"),t)
+    op=val(a.get("beak_lower"),t) if mouth is None else mouth
     bx,by=hx+28+OX,hy+26+OY
     if op>.03:   # dark inside of the mouth
         m=layer(CW,CH); u=1.0
@@ -140,10 +140,10 @@ def glow(full):
     out=rgb.convert("RGBA"); out.putalpha(al)
     res=Image.new("RGBA",full.size); res.paste(out,box[:2]); return res
 
-def frame(b,action,time):
+def frame(b,action,time,mouth=None):
     """same as pose(), but remembers frames so repeated cycles are not drawn twice"""
     a=A[action]; n=max(1,round(a["seconds"]*24))
     k=round(time*24)%n if a["loop"] else min(n,round(time*24))
     c=b.setdefault("frames",{})
-    if (action,k) not in c: c[action,k]=pose(b,action,k/24)
-    return c[action,k]
+    if (action,k,mouth) not in c: c[action,k,mouth]=pose(b,action,k/24,mouth)
+    return c[action,k,mouth]

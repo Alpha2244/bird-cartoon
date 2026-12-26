@@ -12,7 +12,7 @@ If it is only an idea, first write a short kind story with a beginning, problem 
 Reply with JSON only:
 {{"title":str,"script":str,
 "new_places":[{{"name":str,"sky":[hex,hex],"shapes":[shape]}}],"new_objects":[{{"name":str,"width":n,"height":n,"shapes":[shape]}}],
-"scenes":[{{"place":str,"time":str,"seconds":number,"camera":{{"shot":str,"who":str}},"shake":[[time,strength]],
+"scenes":[{{"place":str,"time":str,"seconds":number,"camera":{{"shot":str,"who":str}},"shake":[[time,strength]],"lines":[{{"who":str,"text":str (Pashto),"at":number,"action":"talk"|"explain"|"point"|"shrug"}}],
 "objects":[{{"name":str,"x":number,"y":number,"layer":"back"|"front","from":number,"until":number,"wobble":bool}}],
 "actors":[{{"who":str,"action":str,"flip":bool,"path":[[time,x,y]],"from":number,"until":number,"air":bool}}]}}]}}
 Picture is 1280x720. path x,y is where the FEET are; the ground is y 590-660. Times are seconds from the start of that scene.
@@ -92,6 +92,8 @@ def clean(story):
         elif shot in ("close_up","follow"): c["camera"]["shot"]="push_in"
         for k in s.get("shake") or []:
             if isinstance(k,list) and len(k)==2: c["shake"].append([num(k[0],0,sec,0),num(k[1],0,1,.5)])
+        c["lines"]=[{k:l[k] for k in ("who","text","at","action") if k in l} for l in s.get("lines") or []
+                    if isinstance(l,dict) and l.get("who") in SIZE and str(l.get("text","")).strip()]
         scenes.append(c)
     if not scenes: sys.exit("The plan has no scenes.")
     return {"title":str(story.get("title","story")),"script":str(story.get("script","")),"scenes":scenes}
