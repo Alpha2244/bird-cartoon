@@ -70,6 +70,7 @@ def clean(story):
         sec=num(s.get("seconds"),2,12,5)
         c={"place":s.get("place") if s.get("place") in backgrounds.PLACES else "meadow",
            "time":s.get("time") if s.get("time") in TIMES else "day","seconds":sec,"actors":[],"objects":[],"shake":[]}
+        if s.get("snow"): c["snow"]=True
         if s.get("scroll"): c["scroll"]=num(s["scroll"],50,500,260)
         for a in s.get("actors",[]):
             if a.get("who") not in SIZE: print("skipped unknown bird:",a.get("who")); continue
@@ -95,8 +96,8 @@ def clean(story):
         elif shot in ("close_up","follow"): c["camera"]["shot"]="push_in"
         for k in s.get("shake") or []:
             if isinstance(k,list) and len(k)==2: c["shake"].append([num(k[0],0,sec,0),num(k[1],0,1,.5)])
-        c["lines"]=[{k:l[k] for k in ("who","text","at","action","look") if k in l} for l in s.get("lines") or []
-                    if isinstance(l,dict) and l.get("who") in SIZE and str(l.get("text","")).strip()]
+        c["lines"]=[{k:l[k] for k in ("who","text","at","action","look","together") if k in l} for l in s.get("lines") or []
+                    if isinstance(l,dict) and (l.get("who") in SIZE or l.get("who")=="narrator") and str(l.get("text","")).strip()]
         scenes.append(c)
     if not scenes: sys.exit("The plan has no scenes.")
     return {"title":str(story.get("title","story")),"script":str(story.get("script","")),"scenes":scenes}

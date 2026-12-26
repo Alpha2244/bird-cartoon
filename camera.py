@@ -53,26 +53,31 @@ class Camera:
         l=min(b[0] for b in boxes); u=min(b[1] for b in boxes); r=max(b[2] for b in boxes); d=max(b[3] for b in boxes)
         z=max(1.0,min(most,W/(r-l+90),H/(d-u+70)))
         return (l+r)/2,(u+d)/2,z
+    def moving(self,a,t):
+        x0,y0,_=self.where(a["path"],t); x1,y1,_=self.where(a["path"],t+.3)
+        return math.hypot(x1-x0,y1-y0)>10 and -100<x1<W+100
     def action(self,t):
-        """everyone stays in the picture; the camera only comes as close as that allows"""
+        """narrator: whole place. one speaker: a bit closer, gliding to the next. several at once: still.
+        somebody moving: everyone stays in the picture."""
+        wide=(W/2,H/2,1.0)
+        lines=self.talk.lines if self.talk else []
+        active=[l for l in lines if l["start"]<=t<l["end"]]
+        if any(l["who"]=="narrator" for l in active): return wide
         actors=[a for a in self.scene.get("actors",[]) if self.here(a,t)]
-        # also look a little ahead, so the camera opens before somebody moves out or comes in
-        boxes=[self.box(a,t+d) for a in actors for d in (0,.5,1.0)
-               if self.here(a,t+d) and -100<self.where(a["path"],t+d)[0]<W+100]
-        boxes+=[(o["x"]-130,o["y"]-220,o["x"]+130,o["y"]) for o in self.scene.get("objects",[])
-                if o.get("from",0)-.5<=t<o.get("until",1e9)]
-        if not boxes: return None
-        line=None
-        if self.talk:
-            line=next((l for l in self.talk.lines if l["start"]-.15<=t<l["end"]+.3),None)
-        x,y,z=self.fit(boxes,1.3 if line else 1.15)
-        if line:   # lean towards the one speaking (or talked about), without losing anyone
+        things=[(o["x"]-130,o["y"]-220,o["x"]+130,o["y"]) for o in self.scene.get("objects",[])
+                if (o.get("wobble") and o.get("from",0)-.5<=t<o.get("until",1e9)) or 0<o.get("from",0)-.5<=t<o.get("from",0)+1.6]
+        if actors and any(self.moving(a,t) for a in actors):
+            return self.fit([self.box(a,t) for a in actors]+things,1.15)
+        if things: return self.fit(things,1.4)
+        if len({l["who"] for l in active})>1: return wide
+        # the one speaking now; in a short pause stay where we are
+        line=active[0] if active else next((l for l in reversed(lines) if 0<=t-l["end"]<1.0),None)
+        if line and line["who"]!="narrator":
             who=line.get("look") or line["who"]
             for a in actors:
                 if a["who"]==who:
-                    lo=max(b[2] for b in boxes)-W/z/2; hi=min(b[0] for b in boxes)+W/z/2
-                    if lo<=hi: x=max(lo,min(hi,self.where(a["path"],t)[0]))
-        return x,y,z
+                    x,y,_=self.where(a["path"],t); return x,y-a["size"]*.55,1.38
+        return None
     def apply(self,img,t,dt):
         x,y,z=self.wanted(t)
         auto=self.c.get("auto",True) and "keys" not in self.c
@@ -80,7 +85,7 @@ class Camera:
         if hit: x,y,z=hit
         z=max(1.0,min(1.9,z))
         if auto and self.pos:   # glide there, like a real camera
-            k=1-math.exp(-3*dt); x,y,z=(p+(v-p)*k for p,v in zip(self.pos,(x,y,z)))
+            k=1-math.exp(-4*dt); x,y,z=(p+(v-p)*k for p,v in zip(self.pos,(x,y,z)))
         self.pos=(x,y,z)
         trauma=0
         for st,power in self.scene.get("shake",[]):

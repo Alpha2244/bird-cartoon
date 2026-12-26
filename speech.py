@@ -14,9 +14,9 @@ class Talk:
             data=pcm(file); step=RATE//FPS
             loud=[math.sqrt(sum(v*v for v in data[i:i+step])/max(1,len(data[i:i+step]))) for i in range(0,len(data),step)]
             top=sorted(loud)[int(len(loud)*.9)] or 1
-            start=max(float(l.get("at",.3)),end+.25 if s.lines else .2)
-            end=start+len(data)/RATE
-            s.lines.append(dict(who=l["who"],look=l.get("look"),action=l.get("action"),start=start,end=end,data=data,
+            start=s.lines[-1]["start"] if l.get("together") and s.lines else max(float(l.get("at",.3)),end+.25 if s.lines else .2)
+            end=max(end,start+len(data)/RATE) if l.get("together") else start+len(data)/RATE
+            s.lines.append(dict(who=l["who"],look=l.get("look"),action=l.get("action"),start=start,end=start+len(data)/RATE,data=data,
                                 mouth=[round(min(1,v/top)*5)/5*.8 for v in loud]))
         if s.lines: scene["seconds"]=max(scene["seconds"],end+.4)
     def now(s,actor,action,t):

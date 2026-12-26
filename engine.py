@@ -38,7 +38,11 @@ def draw_actor(fr,a,t,n,talk=None):
     if t<a.get("from",0) or t>a.get("until",1e9): return
     x,y,moving=where(a["path"],t); name=a.get("action","stand"); h=a["size"]; mouth=None
     if talk is not None: name,mouth=talk.now(a,name,t)
-    parts=[ALIAS.get(p,p) for p in name.split("+")]; act="+".join(parts)
+    parts=[ALIAS.get(p,p) for p in name.split("+")]
+    travels=len({(k[1],k[2]) for k in a["path"]})>1
+    near=any((where(a["path"],t+d)[0],where(a["path"],t+d)[1])!=(x,y) for d in (-.12,.12))
+    if not near: parts=[p for p in parts if not (p=="walk" or (p=="hop" and travels))] or ["stand"]
+    act="+".join(parts)
     time=t-a.get("from",0)+(n*.13 if all(rig.A[p]["loop"] for p in parts) or a["who"] in creatures.KINDS else 0)
     blink=a["who"] not in creatures.KINDS and rig.blinks(act,time,a["who"])
     im,floor=picture(a["who"],act,time,h,a.get("flip",False),mouth,blink)
@@ -92,6 +96,12 @@ def render(story,out):
                 if a.get("front"): draw_actor(fr,a,t,n,talk)
             put("held")
             img=fr.convert("RGB")
+            if sc.get("snow"):
+                img=Image.blend(img,ImageChops.multiply(img,Image.new("RGB",img.size,(175,195,235))),.55)
+                d=ImageDraw.Draw(img,"RGBA"); r=random.Random(5)
+                for i in range(170):
+                    k=r.uniform(.4,1.0); px=(r.uniform(0,W)+math.sin(t*1.3+i)*25*k)%W; py=(r.uniform(0,H)+t*90*k)%H
+                    d.ellipse([px-4*k,py-4*k,px+4*k,py+4*k],fill=(255,255,255,int(210*k)))
             dk=sc.get("darken_at")
             if dk is not None and t>dk:
                 k=ease((t-dk)/1.0)

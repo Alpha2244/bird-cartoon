@@ -2,9 +2,34 @@
  "title": "امانت - برخه ۱",
  "scenes": [
   {
+   "place": "village_3d",
+   "time": "day",
+   "seconds": 6,
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "د ژمي یوه ډېره سړه ورځ وه.",
+     "at": 0.6,
+     "action": "talk"
+    },
+    {
+     "who": "narrator",
+     "text": "د مینا مرغۍ په کور کې د خوړلو هېڅ شی نه وو.",
+     "at": 0,
+     "action": "talk"
+    }
+   ],
+   "objects": [],
+   "snow": true
+  },
+  {
    "place": "home",
    "time": "day",
-   "seconds": 5,
+   "seconds": 4,
    "camera": {
     "shot": "push_in"
    },
@@ -15,7 +40,7 @@
      "path": [
       [
        0,
-       320,
+       340,
        630
       ]
      ]
@@ -47,22 +72,34 @@
    ],
    "lines": [
     {
+     "who": "narrator",
+     "text": "د مینا ماشومان ډېر وږي شوي وو.",
+     "at": 0.4,
+     "action": "talk"
+    },
+    {
      "who": "lor",
-     "text": "مورې، ډېره وږې یم.",
-     "at": 0.6,
+     "text": "مورې، زه ډېره وږې یم.",
+     "at": 0,
+     "action": "talk"
+    },
+    {
+     "who": "zwe",
+     "text": "مورې، زه هم وږی یم.",
+     "at": 0,
      "action": "talk"
     },
     {
      "who": "meena",
-     "text": "زما ګرانې لورې، نن په کور کې د خوړلو هېڅ نشته.",
-     "at": 0,
-     "action": "shrug"
-    },
-    {
-     "who": "meena",
-     "text": "ته غم مه کوه، زه ځم دانې راوړم.",
+     "text": "زما ګرانو بچو، غم مه کوئ. زه به تاسو ته څه راوړم.",
      "at": 0,
      "action": "explain"
+    },
+    {
+     "who": "narrator",
+     "text": "او داسې مینا د خوراک په لټه کې روانه شوه.",
+     "at": 0,
+     "action": "talk"
     }
    ],
    "objects": []
@@ -85,7 +122,7 @@
        630
       ],
       [
-       4,
+       5,
        620,
        630
       ]
@@ -94,18 +131,25 @@
    ],
    "lines": [
     {
+     "who": "narrator",
+     "text": "بهر ډېره یخني وه، خو مینا ونه درېده.",
+     "at": 0.5,
+     "action": "talk"
+    },
+    {
      "who": "meena",
-     "text": "یا الله، زما ماشومان وږي دي. موږ ته حلاله روزي راکړه.",
-     "at": 0.8,
+     "text": "یا الله، زما بچي وږي دي. ما ته حلاله روزي راکړه.",
+     "at": 0,
      "action": "explain"
     }
    ],
-   "objects": []
+   "objects": [],
+   "snow": true
   },
   {
    "place": "forest",
    "time": "day",
-   "seconds": 5,
+   "seconds": 4,
    "camera": {
     "shot": "push_in"
    },
@@ -129,9 +173,15 @@
    ],
    "lines": [
     {
+     "who": "narrator",
+     "text": "مینا ډېره وګرځېده، او ځنګل ته ورسېده.",
+     "at": 0.4,
+     "action": "talk"
+    },
+    {
      "who": "meena",
-     "text": "دا څه شی دی چې داسې ځلېږي؟",
-     "at": 1.6,
+     "text": "دا څه شی دی چې ځلېږي؟",
+     "at": 0,
      "action": "point"
     }
    ],
@@ -139,15 +189,14 @@
     {
      "name": "necklace",
      "x": 820,
-     "y": 665,
-     "layer": "back"
+     "y": 665
     }
    ]
   },
   {
    "place": "forest",
    "time": "day",
-   "seconds": 4.5,
+   "seconds": 4,
    "camera": {
     "shot": "push_in"
    },
@@ -162,7 +211,7 @@
        640
       ],
       [
-       1.2,
+       1,
        630,
        640
       ]
@@ -173,7 +222,7 @@
     {
      "who": "meena",
      "text": "واه! دا خو د سرو زرو امېل دی!",
-     "at": 1.0,
+     "at": 0.8,
      "action": "explain"
     }
    ],
@@ -181,15 +230,14 @@
     {
      "name": "necklace",
      "x": 820,
-     "y": 665,
-     "layer": "back"
+     "y": 665
     }
    ]
   },
   {
    "place": "home",
    "time": "evening",
-   "seconds": 5,
+   "seconds": 4,
    "camera": {
     "shot": "push_in"
    },
@@ -204,7 +252,7 @@
        630
       ],
       [
-       2,
+       2.5,
        340,
        630
       ]
@@ -216,7 +264,7 @@
      "path": [
       [
        0,
-       780,
+       760,
        640
       ]
      ],
@@ -224,16 +272,11 @@
     },
     {
      "who": "zwe",
-     "action": "hop",
+     "action": "stand",
      "path": [
       [
        0,
-       1500,
-       640
-      ],
-      [
-       2.2,
-       1060,
+       1050,
        640
       ]
      ],
@@ -242,14 +285,20 @@
    ],
    "lines": [
     {
+     "who": "narrator",
+     "text": "مینا امېل واخیست او کور ته راغله.",
+     "at": 0.3,
+     "action": "talk"
+    },
+    {
      "who": "zwe",
-     "text": "مورې! اوس به موږ شتمن شو! دا امېل خرڅ کړه.",
-     "at": 2.2,
+     "text": "مورې! دا امېل خرڅ کړه، موږ به مالدار شو!",
+     "at": 0,
      "action": "explain"
     },
     {
      "who": "lor",
-     "text": "بیا به ډېره ښه ډوډۍ وخورو!",
+     "text": "بیا به ښه ډوډۍ وخورو!",
      "at": 0,
      "action": "talk"
     }
@@ -259,14 +308,22 @@
      "name": "necklace",
      "x": 0,
      "y": 0,
-     "hold": "meena"
+     "hold": "meena",
+     "until": 2.5
+    },
+    {
+     "name": "necklace",
+     "x": 530,
+     "y": 670,
+     "layer": "front",
+     "from": 2.5
     }
    ]
   },
   {
    "place": "home",
    "time": "evening",
-   "seconds": 5,
+   "seconds": 4,
    "camera": {
     "shot": "push_in"
    },
@@ -288,7 +345,7 @@
      "path": [
       [
        0,
-       780,
+       760,
        640
       ]
      ],
@@ -300,7 +357,7 @@
      "path": [
       [
        0,
-       1060,
+       1050,
        640
       ]
      ],
@@ -310,19 +367,19 @@
    "lines": [
     {
      "who": "meena",
-     "text": "نه زما بچیانو. دا امېل زموږ نه دی، له چا څخه ورک شوی دی.",
+     "text": "نه بچو. دا زموږ نه دی. له چا نه ورک شوی دی.",
      "at": 0.5,
      "action": "explain"
     },
     {
      "who": "zwe",
-     "text": "خو مورې، موږ خو وږي یو.",
+     "text": "خو مورې، موږ وږي یو.",
      "at": 0,
      "action": "shrug"
     },
     {
      "who": "meena",
-     "text": "موږ غریبان یو، خو بې ایمانه نه یو. سبا به یې خاوند لټوو.",
+     "text": "موږ غریبان یو، خو د بل مال نه خورو. سبا به یې خاوند ولټوو.",
      "at": 0,
      "action": "explain"
     }
@@ -330,38 +387,32 @@
    "objects": [
     {
      "name": "necklace",
-     "x": 0,
-     "y": 0,
-     "hold": "meena"
+     "x": 530,
+     "y": 670,
+     "layer": "front"
     }
    ]
   },
   {
    "place": "village_3d",
    "time": "night",
-   "seconds": 3,
+   "seconds": 5,
    "camera": {
     "shot": "push_in"
    },
-   "actors": [
-    {
-     "who": "meena",
-     "action": "stand",
-     "path": [
-      [
-       0,
-       640,
-       630
-      ]
-     ]
-    }
-   ],
+   "actors": [],
    "lines": [
     {
-     "who": "meena",
-     "text": "خو دا امېل د چا دی؟",
+     "who": "narrator",
+     "text": "هغه شپه مینا ډېر فکر وکړ.",
      "at": 0.5,
-     "action": "shrug"
+     "action": "talk"
+    },
+    {
+     "who": "narrator",
+     "text": "دا امېل به د چا وي؟",
+     "at": 0,
+     "action": "talk"
     }
    ],
    "objects": []
