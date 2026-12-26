@@ -36,27 +36,43 @@ class Camera:
             return tuple(k[-1][1:])
         s=c.get("shot","push_in")
         if s=="still": return W/2,H/2,1.0
-        if s=="push_in": return W/2,H*.6,1+.28*u
-        if s=="pull_out": x,y=self.target(c["who"],t) if "who" in c else (W/2,H*.62); return x+(W/2-x)*u,y+(H/2-y)*u,1.8-.8*u
+        if s=="push_in": return W/2,H*.57,1+.12*u
+        if s=="pull_out": x,y=self.target(c["who"],t) if "who" in c else (W/2,H*.62); return x+(W/2-x)*u,y+(H/2-y)*u,1.4-.4*u
         if s in ("pan_right","pan_left"):
-            v=u if s=="pan_right" else 1-u; return W*.36+W*.28*v,H*.6,1.35
-        if s=="close_up": x,y=self.target(c["who"],t); return x,y,c.get("zoom",1.55)+.15*u
-        if s=="follow": x,y=self.target(c["who"],t); return x,y,c.get("zoom",1.55)
+            v=u if s=="pan_right" else 1-u; return W*.43+W*.14*v,H*.58,1.18
+        if s=="close_up": x,y=self.target(c["who"],t); return x,y,c.get("zoom",1.3)+.05*u
+        if s=="follow": x,y=self.target(c["who"],t); return x,y,c.get("zoom",1.3)
         raise ValueError("unknown camera shot "+s)
+    def box(self,a,t):
+        """the space a character takes: left, top, right, bottom (kept inside the picture)"""
+        x,y,_=self.where(a["path"],t); h=a["size"]
+        return max(0,min(W,x-h*.6)),max(0,min(H,y-h*1.1)),max(0,min(W,x+h*.6)),max(0,min(H,y+20))
+    def here(self,a,t): return a.get("from",0)<=t<=a.get("until",1e9)
+    def fit(self,boxes,most):
+        """the camera position that shows all these boxes"""
+        l=min(b[0] for b in boxes); u=min(b[1] for b in boxes); r=max(b[2] for b in boxes); d=max(b[3] for b in boxes)
+        z=max(1.0,min(most,W/(r-l+90),H/(d-u+70)))
+        return (l+r)/2,(u+d)/2,z
     def action(self,t):
-        """what deserves the camera now: a thing appearing or shaking, the speaker, or somebody moving"""
-        for o in self.scene.get("objects",[]):
-            f=o.get("from",0)
-            if (o.get("wobble") and f<=t<o.get("until",1e9)) or (0<f<=t<f+1.6): return o["x"],o["y"]-90,1.75
+        """everyone stays in the picture; the camera only comes as close as that allows"""
+        actors=[a for a in self.scene.get("actors",[]) if self.here(a,t)]
+        # also look a little ahead, so the camera opens before somebody moves out or comes in
+        boxes=[self.box(a,t+d) for a in actors for d in (0,.5,1.0)
+               if self.here(a,t+d) and -100<self.where(a["path"],t+d)[0]<W+100]
+        boxes+=[(o["x"]-130,o["y"]-220,o["x"]+130,o["y"]) for o in self.scene.get("objects",[])
+                if o.get("from",0)-.5<=t<o.get("until",1e9)]
+        if not boxes: return None
+        line=None
         if self.talk:
-            for l in self.talk.lines:
-                if l["start"]-.15<=t<l["end"]+.3:
-                    x,y=self.target(l.get("look") or l["who"],t); return x,y,1.55+.1*ease((t-l["start"])/3)
-        for a in self.scene.get("actors",[]):
-            if not a.get("from",0)<=t<=a.get("until",1e9): continue
-            x0,y0,_=self.where(a["path"],t); x1,y1,_=self.where(a["path"],t+.3)
-            if math.hypot(x1-x0,y1-y0)>45 and -50<x1<W+50: return x1,y1-a["size"]*.5,1.4
-        return None
+            line=next((l for l in self.talk.lines if l["start"]-.15<=t<l["end"]+.3),None)
+        x,y,z=self.fit(boxes,1.3 if line else 1.15)
+        if line:   # lean towards the one speaking (or talked about), without losing anyone
+            who=line.get("look") or line["who"]
+            for a in actors:
+                if a["who"]==who:
+                    lo=max(b[2] for b in boxes)-W/z/2; hi=min(b[0] for b in boxes)+W/z/2
+                    if lo<=hi: x=max(lo,min(hi,self.where(a["path"],t)[0]))
+        return x,y,z
     def apply(self,img,t,dt):
         x,y,z=self.wanted(t)
         auto=self.c.get("auto",True) and "keys" not in self.c
@@ -64,7 +80,7 @@ class Camera:
         if hit: x,y,z=hit
         z=max(1.0,min(1.9,z))
         if auto and self.pos:   # glide there, like a real camera
-            k=1-math.exp(-4.5*dt); x,y,z=(p+(v-p)*k for p,v in zip(self.pos,(x,y,z)))
+            k=1-math.exp(-3*dt); x,y,z=(p+(v-p)*k for p,v in zip(self.pos,(x,y,z)))
         self.pos=(x,y,z)
         trauma=0
         for st,power in self.scene.get("shake",[]):

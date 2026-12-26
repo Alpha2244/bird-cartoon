@@ -8,6 +8,6 @@ The user writes simple English / Pashto and gives only an idea. Claude does the 
 Story objects are in things.py (nest, eggs, food, net, gift); objects take from/until/wobble.
 Moving animals/people/snakes are in creatures.py (used as actors). For a new one, add it there with moving parts; the user wants every living thing to move.
 Speaking actions: talk, explain, point, shrug.
-Use several actions at once ("fly+talk", "walk+peck"); blinking is automatic. The camera follows speakers and action by itself; a line can set "look" to show the character it talks about.
+Use several actions at once ("fly+talk", "walk+peck"); blinking is automatic. The camera shows everyone while anything moves and goes only a little closer to a speaker (the user dislikes strong zoom that leaves others out); a line can set "look" to show the character it talks about.
 Voices: put "lines" (Pashto text) in the scenes of `stories/<name>.json`, commit and push; the "Make voices" workflow saves mp3s in voices/; wait, `git pull`, then render. Voice per character: characters/voices.json.
 The "Make video" workflow (Gemini) still works if the user wants to use GitHub alone.

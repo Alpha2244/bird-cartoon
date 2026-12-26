@@ -36,7 +36,7 @@ In a place, leave the ground (y 560-720) open for the birds. Object shapes use c
 Eggs: to crack and hatch in one scene put nest_eggs (until 1.5), then nest_cracked_egg with "wobble" (from 1.5 until 3), then nest_hatching (from 3),
 all at the same x,y. A single egg: egg, egg_cracked, egg_hatching the same way.
 One actor can do several actions at once: "action":"fly+talk", "walk+peck", "hop+explain". Use this often. Blinking is automatic.
-The camera zooms by itself to the speaker, to things that appear or shake, and follows movement.
+The camera stays wide to show everyone while anyone moves, and goes a little closer to the speaker only when all are still. Do not use close_up unless one bird is alone.
 camera shots: {SHOTS} ("who" only for close_up and follow). shake strength 0 to 1, only for surprises.
 Scenes are 4 to 7 seconds. Input:
 """
