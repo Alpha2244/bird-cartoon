@@ -63,22 +63,34 @@ def step(keys,t,d):
 CW,CH,OX,OY=700,700,100,150
 def canvas(im):
     c=Image.new("RGBA",(CW,CH)); c.alpha_composite(im,(OX,OY)); return c
-def move(im,rot=0,pivot=(0,0),dx=0,dy=0,sx=1,sy=1,anchor=None):
-    if rot: im=im.rotate(-rot,resample=Image.BICUBIC,center=pivot)
-    if sx!=1 or sy!=1:
-        ax,ay=anchor or pivot
-        im=im.transform(im.size,Image.AFFINE,(1/sx,0,ax-ax/sx,0,1/sy,ay-ay/sy),Image.BICUBIC)
-    if dx or dy: im=im.transform(im.size,Image.AFFINE,(1,0,-dx,0,1,-dy),Image.BICUBIC)
-    return im
+from fast import move
 def dim(im,k=.78):
     out=ImageEnhance.Brightness(im.convert("RGB")).enhance(k).convert("RGBA"); out.putalpha(im.getchannel("A")); return out
 
-def pose(b,action,time,mouth=None):
-    """one frame of `action` at `time` seconds, on a 700x700 transparent canvas; feet line at b['floor']"""
-    a=A[action]; t=(time/a["seconds"])%1.0 if a["loop"] else min(1.0,time/a["seconds"])
+MOVES=("fly","land","hop","walk")
+def parts_of(action):
+    """"fly+talk" -> the actions, the one that moves the body first"""
+    return sorted(action.split("+"),key=lambda n:MOVES.index(n) if n in MOVES else 9)
+def tt(a,time): return (time/a["seconds"])%1.0 if a["loop"] else min(1.0,time/a["seconds"])
+def blinks(action,time,who):
+    if any(n in ("sleep","cry","scared") for n in action.split("+")): return False
+    return (time+(sum(map(ord,who))%29)/10)%2.8<.15
+
+def pose(b,action,time,mouth=None,blink=False):
+    """one frame of `action` (may be several joined with +) at `time` seconds, on a 700x700 canvas; feet line at b['floor']"""
+    names=parts_of(action); acts=[(n,A[n],tt(A[n],time)) for n in names]
+    # the wings can only do one thing: flying first, then fear, then talking gestures
+    order=("fly","land","scared","explain","point","shrug","talk")
+    winged=sorted((x for x in acts if "wing_near" in x[1]),key=lambda x:order.index(x[0]) if x[0] in order else 9)
     p=b["parts"]; hx,hy,hr,hry=b["head"]; tx,ty,rx,ry=b["torso"]
     floor=ty+ry+b["legl"]+OY; H=floor-(hy-hry+OY)
-    ch=lambda part,key,d=0.0: val(a.get(part,{}).get(key),t,d) if isinstance(a.get(part),dict) else d
+    def ch(part,key,d=0.0):
+        use=winged[:1] if part.startswith("wing") else acts
+        got=[val(x[part].get(key),u) for _,x,u in use if isinstance(x.get(part),dict) and x[part].get(key)]
+        if not got: return d
+        v=sum(got)
+        if key=="rot" and part in ("head","body"): v=max(-40,min(45,v))
+        return v
     sq=ch("body","squash")
     body=dict(rot=ch("body","rot"),pivot=(tx+OX,ty+OY+ry*.35))
     bdx,bdy=ch("body","x")*H,ch("body","y")*H
@@ -92,7 +104,7 @@ def pose(b,action,time,mouth=None):
     put=out.alpha_composite
     wpiv=(tx+2+5*rx/100+OX,ty-25+5*rx/100+OY)
     wn=ch("wing_near","rot")
-    if "wing_far" in a:   # second wing, only seen when the wings open
+    if winged and "wing_far" in winged[0][1]:   # second wing, only seen when the wings open
         put(upper(move(dim(canvas(p["wing_near"])),ch("wing_far","rot"),wpiv,dx=34+ch("wing_far","x")*H,dy=-22+ch("wing_far","y")*H)))
     put(upper(move(canvas(p["tail"]),ch("tail","rot"),(tx-rx+30+OX,ty+OY+5))))
     air=max(0,-bdy)
@@ -102,11 +114,13 @@ def pose(b,action,time,mouth=None):
     if "vest" in p: put(upper(canvas(p["vest"])))
     for n in ("crest","head"):
         if n in p: put(headpart(canvas(p[n])))
-    eyes=step(a.get("eyes"),t,"open"); brows=a.get("brows","soft")
+    eyes=next((e for e in (step(x.get("eyes"),u,"open") for _,x,u in acts) if e!="open"),"open")
+    if blink and eyes=="open": eyes="closed"
+    brows=next((x["brows"] for _,x,u in acts if "brows" in x),"soft")
     key=(eyes,brows)
     if key not in b.setdefault("faces",{}): b["faces"][key]=face(b,eyes,brows)
     put(headpart(canvas(b["faces"][key])))
-    op=val(a.get("beak_lower"),t) if mouth is None else mouth
+    op=max(val(x.get("beak_lower"),u) for _,x,u in acts) if mouth is None else mouth
     bx,by=hx+28+OX,hy+26+OY
     if op>.03:   # dark inside of the mouth
         m=layer(CW,CH); u=1.0
@@ -117,7 +131,7 @@ def pose(b,action,time,mouth=None):
     if "acc" in p: put(headpart(canvas(p["acc"])))
     if "body_top" in p: put(upper(canvas(p["body_top"])))
     put(upper(move(canvas(p["wing_near"]),wn,wpiv,ch("wing_near","x")*H,ch("wing_near","y")*H)))
-    for e in a.get("effects",[]):
+    for e,t in [(e,u) for _,x,u in acts for e in x.get("effects",[])]:
         fx=Image.new("RGBA",(CW,CH)); d=ImageDraw.Draw(fx)
         def drop(x,y,r):
             d.polygon([(x-r*.85,y),(x,y-r*2),(x+r*.85,y)],fill=(120,200,255,240)); d.ellipse([x-r,y-r*.7,x+r,y+r*1.2],fill=(120,200,255,240),outline=(30,110,190,255),width=2)
@@ -140,10 +154,14 @@ def glow(full):
     out=rgb.convert("RGBA"); out.putalpha(al)
     res=Image.new("RGBA",full.size); res.paste(out,box[:2]); return res
 
-def frame(b,action,time,mouth=None):
+def frame(b,action,time,mouth=None,blink=False):
     """same as pose(), but remembers frames so repeated cycles are not drawn twice"""
-    a=A[action]; n=max(1,round(a["seconds"]*24))
-    k=round(time*24)%n if a["loop"] else min(n,round(time*24))
-    c=b.setdefault("frames",{})
-    if (action,k,mouth) not in c: c[action,k,mouth]=pose(b,action,k/24,mouth)
-    return c[action,k,mouth]
+    key=[]
+    for name in parts_of(action):
+        a=A[name]; n=max(1,round(a["seconds"]*24))
+        key.append(round(time*24)%n if a["loop"] else min(n,round(time*24)))
+    key=(action,tuple(key),mouth,blink); c=b.setdefault("frames",{})
+    if key not in c:
+        if len(c)>500: c.clear()
+        c[key]=pose(b,action,round(time*24)/24,mouth,blink)
+    return c[key]

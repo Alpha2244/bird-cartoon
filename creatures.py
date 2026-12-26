@@ -3,14 +3,12 @@
 import math, functools
 from PIL import Image, ImageDraw
 from things import Pen, OUT
+from fast import move
 W,H,FLOOR=640,480,462
 TAU=2*math.pi
 def part(draw):
     p=Pen(W,H); draw(p); return p.done()
-def turn(im,deg,pivot,dx=0,dy=0):   # positive = clockwise
-    if deg: im=im.rotate(-deg,resample=Image.BICUBIC,center=pivot)
-    if dx or dy: im=im.transform(im.size,Image.AFFINE,(1,0,-dx,0,1,-dy),Image.BICUBIC)
-    return im
+def turn(im,deg,pivot,dx=0,dy=0): return move(im,deg,pivot,dx,dy)   # positive = clockwise
 @functools.lru_cache(None)
 def quad_face(mouth,shut,sleeping):
     p=Pen(W,H); eyes(p,437,165,16,shut,48)
@@ -75,6 +73,7 @@ def quad_parts(name):
     return dict(far=[leg(205,dark),leg(355,dark)],near=[leg(170,c),leg(325,c)],tail=part(tail),body=part(body),head=part(head))
 
 def quad(name,act,t,talk=None):
+    act,*extra=sorted(act.split("+"),key=lambda n:("walk","hop","scared","sleep").index(n) if n in ("walk","hop","scared","sleep") else 9)
     a=ANIMALS[name]; q=quad_parts(name); s=math.sin
     bob=s(t*TAU*.5)*2; head=s(t*TAU*.4)*3; tail=s(t*TAU*.6)*10; legs=[0,0]; hy=0; mouth=0; shut=(t%3)>2.85; lift=0; dx=0
     if act=="walk": w=s(t*TAU*1.3); legs=[w*24,-w*24]; bob=-abs(s(t*TAU*1.3))*7; head=w*5; tail=w*18
@@ -86,6 +85,9 @@ def quad(name,act,t,talk=None):
     elif act=="peck": head=38+s(t*TAU*2.5)*6; hy=18; mouth=max(0,s(t*TAU*2.5))*.5
     elif act=="sleep": head=26; hy=40; bob=40+s(t*TAU*.35)*3; shut=True; tail=0
     elif act=="scared": dx=s(t*TAU*9)*5; head=-12; tail=-30; mouth=.8; shut=False
+    for e in extra:   # things done at the same time
+        if e=="peck": head=38+s(t*TAU*2.5)*6; hy=18; mouth=max(mouth,max(0,s(t*TAU*2.5))*.5)
+        elif e in ("talk","explain","point","shrug"): mouth=max(mouth,max(0,s(t*TAU*3.2))); head+=s(t*TAU*.9)*7
     if talk is not None: mouth=talk
     out=Image.new("RGBA",(W,H)); put=out.alpha_composite
     base=bob+lift
@@ -110,6 +112,7 @@ def quad(name,act,t,talk=None):
 # ---------------- snake ----------------
 SNAKES={"snake":dict(size=190,body=(90,175,70),belly=(215,225,110)),"cobra":dict(size=240,body=(150,105,60),belly=(235,205,130),hood=True)}
 def snake(name,act,t,talk=None):
+    act,*extra=sorted(act.split("+"),key=lambda n:("walk","hop","scared","sleep").index(n) if n in ("walk","hop","scared","sleep") else 9)
     a=SNAKES[name]; K=2; im=Image.new("RGBA",(W*K,H*K)); d=ImageDraw.Draw(im); s=math.sin
     speed={"walk":1.4,"scared":3.0,"sleep":0.05}.get(act,.45); amp=30 if act=="walk" else 20
     pts=[]
@@ -158,6 +161,7 @@ def person_parts(name):
         p.oval(372,150,13,11,(235,165,125),shade=False,line=2)
     return dict(legs=[leg(300,dk(a["pant"])),leg(340,a["pant"])],arms=[arm(dk(a["shirt"])),arm(a["shirt"])],body=part(body),head=part(head))
 def person(name,act,t,talk=None):
+    act,*extra=sorted(act.split("+"),key=lambda n:("walk","hop","scared","sleep").index(n) if n in ("walk","hop","scared","sleep") else 9)
     a=PEOPLE[name]; q=person_parts(name); s=math.sin
     legs=0; arms=[s(t*TAU*.4)*4,-s(t*TAU*.4)*4]; head=s(t*TAU*.35)*3; bob=s(t*TAU*.5)*2; mouth=0; shut=(t%3)>2.85; dx=0
     if act=="walk": w=s(t*TAU*1.2); legs=w*24; arms=[w*30,-w*30]; bob=-abs(w)*8
@@ -171,6 +175,10 @@ def person(name,act,t,talk=None):
     elif act=="sleep": head=22; shut=True; arms=[0,0]
     elif act=="scared": dx=s(t*TAU*9)*5; arms=[150,-150]; mouth=1; shut=False
     elif act=="cry": arms=[-125,-135]; head=14; shut=True; mouth=.5+s(t*TAU*3)*.3
+    for e in extra:
+        if e=="peck": arms[1]=-75+s(t*TAU*2)*20; head=18
+        elif e in ("talk","explain","point","shrug"):
+            mouth=max(mouth,max(0,s(t*TAU*3.2))); head+=s(t*TAU*.9)*6; arms[1]=-30-50*(s(t*TAU*.9)+1)/2
     if talk is not None: mouth=talk
     out=Image.new("RGBA",(W,H)); put=out.alpha_composite
     lift=bob if act=="hop" else 0

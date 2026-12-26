@@ -12,7 +12,7 @@ If it is only an idea, first write a short kind story with a beginning, problem 
 Reply with JSON only:
 {{"title":str,"script":str,
 "new_places":[{{"name":str,"sky":[hex,hex],"shapes":[shape]}}],"new_objects":[{{"name":str,"width":n,"height":n,"shapes":[shape]}}],
-"scenes":[{{"place":str,"time":str,"seconds":number,"camera":{{"shot":str,"who":str}},"shake":[[time,strength]],"lines":[{{"who":str,"text":str (Pashto),"at":number,"action":"talk"|"explain"|"point"|"shrug"}}],
+"scenes":[{{"place":str,"time":str,"seconds":number,"camera":{{"shot":str,"who":str}},"shake":[[time,strength]],"lines":[{{"who":str,"text":str (Pashto),"at":number,"action":"talk"|"explain"|"point"|"shrug","look":str (who the camera shows instead, if the line is about them)}}],
 "objects":[{{"name":str,"x":number,"y":number,"layer":"back"|"front","from":number,"until":number,"wobble":bool}}],
 "actors":[{{"who":str,"action":str,"flip":bool,"path":[[time,x,y]],"from":number,"until":number,"air":bool}}]}}]}}
 Picture is 1280x720. path x,y is where the FEET are; the ground is y 590-660. Times are seconds from the start of that scene.
@@ -35,6 +35,8 @@ shape is one of: {{"type":"rect"|"ellipse","box":[x1,y1,x2,y2],"color":hex,"outl
 In a place, leave the ground (y 560-720) open for the birds. Object shapes use coordinates inside its own width and height.
 Eggs: to crack and hatch in one scene put nest_eggs (until 1.5), then nest_cracked_egg with "wobble" (from 1.5 until 3), then nest_hatching (from 3),
 all at the same x,y. A single egg: egg, egg_cracked, egg_hatching the same way.
+One actor can do several actions at once: "action":"fly+talk", "walk+peck", "hop+explain". Use this often. Blinking is automatic.
+The camera zooms by itself to the speaker, to things that appear or shake, and follows movement.
 camera shots: {SHOTS} ("who" only for close_up and follow). shake strength 0 to 1, only for surprises.
 Scenes are 4 to 7 seconds. Input:
 """
@@ -72,7 +74,7 @@ def clean(story):
         for a in s.get("actors",[]):
             if a.get("who") not in SIZE: print("skipped unknown bird:",a.get("who")); continue
             path=[[num(p[0],0,sec,0),num(p[1],-400,1700,640),num(p[2],0,700,620)] for p in a.get("path",[]) if isinstance(p,list) and len(p)==3]
-            act=a.get("action") if a.get("action") in rig.A else "stand"
+            act="+".join(p for p in str(a.get("action")).split("+") if p in rig.A) or "stand"
             b={"who":a["who"],"size":SIZE[a["who"]],"action":act,"flip":bool(a.get("flip")),"air":bool(a.get("air")),
                "path":sorted(path) or [[0,640,620]]}
             for k in ("from","until"):
@@ -92,7 +94,7 @@ def clean(story):
         elif shot in ("close_up","follow"): c["camera"]["shot"]="push_in"
         for k in s.get("shake") or []:
             if isinstance(k,list) and len(k)==2: c["shake"].append([num(k[0],0,sec,0),num(k[1],0,1,.5)])
-        c["lines"]=[{k:l[k] for k in ("who","text","at","action") if k in l} for l in s.get("lines") or []
+        c["lines"]=[{k:l[k] for k in ("who","text","at","action","look") if k in l} for l in s.get("lines") or []
                     if isinstance(l,dict) and l.get("who") in SIZE and str(l.get("text","")).strip()]
         scenes.append(c)
     if not scenes: sys.exit("The plan has no scenes.")

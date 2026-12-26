@@ -16,16 +16,17 @@ class Talk:
             top=sorted(loud)[int(len(loud)*.9)] or 1
             start=max(float(l.get("at",.3)),end+.25 if s.lines else .2)
             end=start+len(data)/RATE
-            s.lines.append(dict(who=l["who"],action=l.get("action"),start=start,end=end,data=data,
+            s.lines.append(dict(who=l["who"],look=l.get("look"),action=l.get("action"),start=start,end=end,data=data,
                                 mouth=[round(min(1,v/top)*5)/5*.8 for v in loud]))
         if s.lines: scene["seconds"]=max(scene["seconds"],end+.4)
     def now(s,actor,action,t):
-        """what this actor does at time t -> (action, mouth opening)"""
+        """what this actor does at time t -> (actions joined with +, mouth opening)"""
+        parts=action.split("+"); rest=[p for p in parts if p not in SPEAKING and p!="stand"]
         for l in s.lines:
             if l["who"]==actor["who"] and l["start"]<=t<l["end"]:
-                if action in SPEAKING or action=="stand": action=l["action"] or (action if action!="stand" else "talk")
-                return action,l["mouth"][min(len(l["mouth"])-1,int((t-l["start"])*FPS))]
-        return ("stand" if action in SPEAKING else action),(0.0 if action in SPEAKING or action in ("stand","walk") else None)
+                gesture=l["action"] or next((p for p in parts if p in SPEAKING),"talk")
+                return "+".join(rest+[gesture]),l["mouth"][min(len(l["mouth"])-1,int((t-l["start"])*FPS))]
+        return "+".join(rest) or "stand",(None if any(p in ("peck","drink","cry","scared") for p in rest) else 0.0)
 def add_sound(video,out,scenes,talks):
     if not any(t.lines for t in talks): os.replace(video,out); return
     lengths=[int(sc["seconds"]*FPS)*RATE//FPS for sc in scenes]

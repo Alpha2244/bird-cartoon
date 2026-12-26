@@ -9,12 +9,12 @@ ALIAS={"idle":"stand","eat":"peck","shout":"talk","laugh":"talk"}
 def bird(who):
     if who not in birds: birds[who]=rig.FAMILY[who]()
     return birds[who]
-def picture(who,act,time,size,flip,mouth=None):
+def picture(who,act,time,size,flip,mouth=None,blink=False):
     animal=who in creatures.KINDS
     if animal:
         n=round(time*24); im=creatures.frame(who,act,n,mouth); floor=creatures.FLOOR; key=(who,act,n,mouth,int(size),flip)
     else:
-        b=bird(who); im,floor=rig.frame(b,act,time,mouth); key=(who,id(im),int(size),flip)
+        b=bird(who); im,floor=rig.frame(b,act,time,mouth,blink); key=(who,id(im),int(size),flip)
     if key not in sized:
         if animal: k=size/(creatures.FLOOR-creatures.top(who))
         else:
@@ -38,11 +38,12 @@ def draw_actor(fr,a,t,n,talk=None):
     if t<a.get("from",0) or t>a.get("until",1e9): return
     x,y,moving=where(a["path"],t); name=a.get("action","stand"); h=a["size"]; mouth=None
     if talk is not None: name,mouth=talk.now(a,name,t)
-    act=ALIAS.get(name,name)
-    time=t-a.get("from",0)+(n*.13 if rig.A[act]["loop"] or a["who"] in creatures.KINDS else 0)
-    im,floor=picture(a["who"],act,time,h,a.get("flip",False),mouth)
+    parts=[ALIAS.get(p,p) for p in name.split("+")]; act="+".join(parts)
+    time=t-a.get("from",0)+(n*.13 if all(rig.A[p]["loop"] for p in parts) or a["who"] in creatures.KINDS else 0)
+    blink=a["who"] not in creatures.KINDS and rig.blinks(act,time,a["who"])
+    im,floor=picture(a["who"],act,time,h,a.get("flip",False),mouth,blink)
     if name=="laugh": y-=abs(math.sin(t*11))*18
-    if act!="fly" and not a.get("air"):
+    if "fly" not in parts and not a.get("air"):
         sh=Image.new("RGBA",fr.size); ImageDraw.Draw(sh).ellipse([x-h*.32,y-h*.05,x+h*.32,y+h*.05],fill=(0,0,0,55)); fr.alpha_composite(sh)
     fr.alpha_composite(im,(int(x-im.width/2),int(y-floor)))
 def render(story,out):
@@ -55,7 +56,7 @@ def render(story,out):
         bg=backgrounds.make(sc["place"],sc.get("time","day"),sc.get("seed",si+1))
         props=[(objects.OBJECTS[o["name"]](),o) for o in sc.get("objects",[])]
         frames=int(sc["seconds"]*FPS)
-        cam=Camera(sc,where)
+        cam=Camera(sc,where,talk)
         for f in range(frames):
             t=f/FPS
             if sc.get("scroll"):  # moving background for flying

@@ -17,8 +17,8 @@ def noise(t,seed):
     a,b=(random.Random(seed*100003+k).uniform(-1,1) for k in (i,i+1))
     return a+(b-a)*u
 class Camera:
-    def __init__(self,scene,where):
-        self.c=scene.get("camera",{"shot":"push_in"}); self.scene=scene; self.where=where
+    def __init__(self,scene,where,talk=None):
+        self.c=scene.get("camera",{"shot":"push_in"}); self.scene=scene; self.where=where; self.talk=talk
         self.seconds=scene["seconds"]; self.pos=None
     def target(self,who,t):
         for a in self.scene.get("actors",[]):
@@ -36,17 +36,35 @@ class Camera:
             return tuple(k[-1][1:])
         s=c.get("shot","push_in")
         if s=="still": return W/2,H/2,1.0
-        if s=="push_in": return W/2,H*.57,1+.14*u
-        if s=="pull_out": x,y=self.target(c["who"],t) if "who" in c else (W/2,H*.62); return x+(W/2-x)*u,y+(H/2-y)*u,1.6-.6*u
+        if s=="push_in": return W/2,H*.6,1+.28*u
+        if s=="pull_out": x,y=self.target(c["who"],t) if "who" in c else (W/2,H*.62); return x+(W/2-x)*u,y+(H/2-y)*u,1.8-.8*u
         if s in ("pan_right","pan_left"):
-            v=u if s=="pan_right" else 1-u; return W*.43+W*.14*v,H*.58,1.18
-        if s=="close_up": x,y=self.target(c["who"],t); return x,y,c.get("zoom",1.3)+.08*u
-        if s=="follow": x,y=self.target(c["who"],t); return x,y,c.get("zoom",1.4)
+            v=u if s=="pan_right" else 1-u; return W*.36+W*.28*v,H*.6,1.35
+        if s=="close_up": x,y=self.target(c["who"],t); return x,y,c.get("zoom",1.55)+.15*u
+        if s=="follow": x,y=self.target(c["who"],t); return x,y,c.get("zoom",1.55)
         raise ValueError("unknown camera shot "+s)
+    def action(self,t):
+        """what deserves the camera now: a thing appearing or shaking, the speaker, or somebody moving"""
+        for o in self.scene.get("objects",[]):
+            f=o.get("from",0)
+            if (o.get("wobble") and f<=t<o.get("until",1e9)) or (0<f<=t<f+1.6): return o["x"],o["y"]-90,1.75
+        if self.talk:
+            for l in self.talk.lines:
+                if l["start"]-.15<=t<l["end"]+.3:
+                    x,y=self.target(l.get("look") or l["who"],t); return x,y,1.55+.1*ease((t-l["start"])/3)
+        for a in self.scene.get("actors",[]):
+            if not a.get("from",0)<=t<=a.get("until",1e9): continue
+            x0,y0,_=self.where(a["path"],t); x1,y1,_=self.where(a["path"],t+.3)
+            if math.hypot(x1-x0,y1-y0)>45 and -50<x1<W+50: return x1,y1-a["size"]*.5,1.4
+        return None
     def apply(self,img,t,dt):
-        x,y,z=self.wanted(t); z=max(1.0,min(1.8,z))
-        if self.c.get("shot")=="follow" and self.pos:   # lag a little behind, like a real camera
-            k=1-math.exp(-5*dt); x=self.pos[0]+(x-self.pos[0])*k; y=self.pos[1]+(y-self.pos[1])*k
+        x,y,z=self.wanted(t)
+        auto=self.c.get("auto",True) and "keys" not in self.c
+        hit=self.action(t) if auto else None
+        if hit: x,y,z=hit
+        z=max(1.0,min(1.9,z))
+        if auto and self.pos:   # glide there, like a real camera
+            k=1-math.exp(-4.5*dt); x,y,z=(p+(v-p)*k for p,v in zip(self.pos,(x,y,z)))
         self.pos=(x,y,z)
         trauma=0
         for st,power in self.scene.get("shake",[]):
