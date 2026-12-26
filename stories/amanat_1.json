@@ -1,0 +1,370 @@
+{
+ "title": "امانت - برخه ۱",
+ "scenes": [
+  {
+   "place": "home",
+   "time": "day",
+   "seconds": 5,
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       320,
+       630
+      ]
+     ]
+    },
+    {
+     "who": "lor",
+     "action": "cry",
+     "path": [
+      [
+       0,
+       760,
+       640
+      ]
+     ],
+     "flip": true
+    },
+    {
+     "who": "zwe",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       1050,
+       640
+      ]
+     ],
+     "flip": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "lor",
+     "text": "مورې، ډېره وږې یم.",
+     "at": 0.6,
+     "action": "talk"
+    },
+    {
+     "who": "meena",
+     "text": "زما ګرانې لورې، نن په کور کې د خوړلو هېڅ نشته.",
+     "at": 0,
+     "action": "shrug"
+    },
+    {
+     "who": "meena",
+     "text": "ته غم مه کوه، زه ځم دانې راوړم.",
+     "at": 0,
+     "action": "explain"
+    }
+   ],
+   "objects": []
+  },
+  {
+   "place": "meadow",
+   "time": "day",
+   "seconds": 6,
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "walk",
+     "path": [
+      [
+       0,
+       -150,
+       630
+      ],
+      [
+       4,
+       620,
+       630
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "who": "meena",
+     "text": "یا الله، زما ماشومان وږي دي. موږ ته حلاله روزي راکړه.",
+     "at": 0.8,
+     "action": "explain"
+    }
+   ],
+   "objects": []
+  },
+  {
+   "place": "forest",
+   "time": "day",
+   "seconds": 5,
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "walk",
+     "path": [
+      [
+       0,
+       100,
+       640
+      ],
+      [
+       3,
+       480,
+       640
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "who": "meena",
+     "text": "دا څه شی دی چې داسې ځلېږي؟",
+     "at": 1.6,
+     "action": "point"
+    }
+   ],
+   "objects": [
+    {
+     "name": "necklace",
+     "x": 820,
+     "y": 665,
+     "layer": "back"
+    }
+   ]
+  },
+  {
+   "place": "forest",
+   "time": "day",
+   "seconds": 4.5,
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "hop",
+     "path": [
+      [
+       0,
+       480,
+       640
+      ],
+      [
+       1.2,
+       630,
+       640
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "who": "meena",
+     "text": "واه! دا خو د سرو زرو امېل دی!",
+     "at": 1.0,
+     "action": "explain"
+    }
+   ],
+   "objects": [
+    {
+     "name": "necklace",
+     "x": 820,
+     "y": 665,
+     "layer": "back"
+    }
+   ]
+  },
+  {
+   "place": "home",
+   "time": "evening",
+   "seconds": 5,
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "walk",
+     "path": [
+      [
+       0,
+       -150,
+       630
+      ],
+      [
+       2,
+       340,
+       630
+      ]
+     ]
+    },
+    {
+     "who": "lor",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       780,
+       640
+      ]
+     ],
+     "flip": true
+    },
+    {
+     "who": "zwe",
+     "action": "hop",
+     "path": [
+      [
+       0,
+       1500,
+       640
+      ],
+      [
+       2.2,
+       1060,
+       640
+      ]
+     ],
+     "flip": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "zwe",
+     "text": "مورې! اوس به موږ شتمن شو! دا امېل خرڅ کړه.",
+     "at": 2.2,
+     "action": "explain"
+    },
+    {
+     "who": "lor",
+     "text": "بیا به ډېره ښه ډوډۍ وخورو!",
+     "at": 0,
+     "action": "talk"
+    }
+   ],
+   "objects": [
+    {
+     "name": "necklace",
+     "x": 0,
+     "y": 0,
+     "hold": "meena"
+    }
+   ]
+  },
+  {
+   "place": "home",
+   "time": "evening",
+   "seconds": 5,
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       340,
+       630
+      ]
+     ]
+    },
+    {
+     "who": "lor",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       780,
+       640
+      ]
+     ],
+     "flip": true
+    },
+    {
+     "who": "zwe",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       1060,
+       640
+      ]
+     ],
+     "flip": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "meena",
+     "text": "نه زما بچیانو. دا امېل زموږ نه دی، له چا څخه ورک شوی دی.",
+     "at": 0.5,
+     "action": "explain"
+    },
+    {
+     "who": "zwe",
+     "text": "خو مورې، موږ خو وږي یو.",
+     "at": 0,
+     "action": "shrug"
+    },
+    {
+     "who": "meena",
+     "text": "موږ غریبان یو، خو بې ایمانه نه یو. سبا به یې خاوند لټوو.",
+     "at": 0,
+     "action": "explain"
+    }
+   ],
+   "objects": [
+    {
+     "name": "necklace",
+     "x": 0,
+     "y": 0,
+     "hold": "meena"
+    }
+   ]
+  },
+  {
+   "place": "village_3d",
+   "time": "night",
+   "seconds": 3,
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       640,
+       630
+      ]
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "who": "meena",
+     "text": "خو دا امېل د چا دی؟",
+     "at": 0.5,
+     "action": "shrug"
+    }
+   ],
+   "objects": []
+  }
+ ]
+}

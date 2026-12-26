@@ -72,6 +72,12 @@ def render(story,out):
             actors=sc.get("actors",[])
             def put(layer):
                 for im,o in props:
+                    if o.get("hold"):
+                        a=next((a for a in actors if a["who"]==o["hold"] and a.get("from",0)<=t<=a.get("until",1e9)),None)
+                        if not a: continue
+                        hx,hy,_=where(a["path"],t); side=-1 if a.get("flip") else 1
+                        o=dict(o,x=hx+side*a["size"]*.3,y=hy-a["size"]*.05)
+                        im=im.resize((int(a["size"]*.4),int(a["size"]*.4*im.height/im.width)),Image.LANCZOS)
                     if o.get("layer","back")!=layer or not o.get("from",0)<=t<o.get("until",1e9): continue
                     if o.get("wobble"):   # shaking egg
                         w=Image.new("RGBA",(im.width+80,im.height+40)); w.paste(im,(40,40))
@@ -84,6 +90,7 @@ def render(story,out):
             put("front")
             for n,a in enumerate(actors):
                 if a.get("front"): draw_actor(fr,a,t,n,talk)
+            put("held")
             img=fr.convert("RGB")
             dk=sc.get("darken_at")
             if dk is not None and t>dk:

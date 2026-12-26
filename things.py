@@ -133,5 +133,15 @@ def gift():
     p.poly([(95,62),(125,62),(125,212),(95,212)],(255,215,70))
     p.oval(80,45,32,19,(255,215,70)); p.oval(140,45,32,19,(255,215,70)); p.oval(110,55,15,14,(255,190,40)); return p.done()
 
-THINGS={f.__name__:f for f in (egg,egg_cracked,egg_hatching,egg_broken,nest,nest_eggs,nest_cracked_egg,nest_hatching,
+def necklace():
+    p=Pen(220,170); gold=(255,200,40)
+    pts=[(110-92*math.cos(a),22+105*math.sin(a)) for a in (i*math.pi/18 for i in range(19))]
+    for x,y in pts: p.oval(x,y,12,12,gold,line=2)
+    p.oval(110,134,27,29,gold); p.oval(110,134,14,16,(220,35,60))
+    p.oval(104,127,5,6,(255,255,255),shade=False,line=0)
+    for x,y in ((40,120),(180,95),(160,150),(62,45)):
+        p.poly([(x,y-16),(x+4,y-4),(x+16,y),(x+4,y+4),(x,y+16),(x-4,y+4),(x-16,y),(x-4,y-4)],(255,255,220),shade=False,line=0)
+    return p.done()
+
+THINGS={f.__name__:f for f in (necklace,egg,egg_cracked,egg_hatching,egg_broken,nest,nest_eggs,nest_cracked_egg,nest_hatching,
                                grain,worm,mango,water_pot,basket,net,gift)}

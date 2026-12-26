@@ -13,7 +13,7 @@ Reply with JSON only:
 {{"title":str,"script":str,
 "new_places":[{{"name":str,"sky":[hex,hex],"shapes":[shape]}}],"new_objects":[{{"name":str,"width":n,"height":n,"shapes":[shape]}}],
 "scenes":[{{"place":str,"time":str,"seconds":number,"camera":{{"shot":str,"who":str}},"shake":[[time,strength]],"lines":[{{"who":str,"text":str (Pashto),"at":number,"action":"talk"|"explain"|"point"|"shrug","look":str (who the camera shows instead, if the line is about them)}}],
-"objects":[{{"name":str,"x":number,"y":number,"layer":"back"|"front","from":number,"until":number,"wobble":bool}}],
+"objects":[{{"name":str,"x":number,"y":number,"layer":"back"|"front","from":number,"until":number,"wobble":bool,"hold":str (who carries it)}}],
 "actors":[{{"who":str,"action":str,"flip":bool,"path":[[time,x,y]],"from":number,"until":number,"air":bool}}]}}]}}
 Picture is 1280x720. path x,y is where the FEET are; the ground is y 590-660. Times are seconds from the start of that scene.
 Birds face right; "flip":true faces left. To enter or leave, start or end x below -200 or above 1480.
@@ -84,6 +84,7 @@ def clean(story):
             if o.get("name") in objects.OBJECTS:
                 c["objects"].append({"name":o["name"],"x":num(o.get("x"),0,1280,640),"y":num(o.get("y"),0,720,660),
                                      "layer":"front" if o.get("layer")=="front" else "back"})
+                if o.get("hold") in SIZE: c["objects"][-1].update(hold=o["hold"],layer="held")
                 if o.get("wobble"): c["objects"][-1]["wobble"]=True
                 for k in ("from","until"):
                     if o.get(k) is not None: c["objects"][-1][k]=num(o[k],0,sec,0 if k=="from" else sec)
