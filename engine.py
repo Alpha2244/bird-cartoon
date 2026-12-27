@@ -15,6 +15,7 @@ def picture(who,act,time,size,flip,mouth=None,blink=False):
         n=round(time*24); im=creatures.frame(who,act,n,mouth); floor=creatures.FLOOR; key=(who,act,n,mouth,int(size),flip)
     else:
         b=bird(who); im,floor=rig.frame(b,act,time,mouth,blink); key=(who,id(im),int(size),flip)
+    if len(sized)>150: sized.clear()
     if key not in sized:
         if animal: k=size/(creatures.FLOOR-creatures.top(who))
         else:

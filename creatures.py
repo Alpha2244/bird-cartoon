@@ -192,7 +192,7 @@ def person(name,act,t,talk=None):
 
 KINDS={**{n:(quad,v) for n,v in ANIMALS.items()},**{n:(snake,v) for n,v in SNAKES.items()},**{n:(person,v) for n,v in PEOPLE.items()}}
 SIZE={n:v["size"] for n,(f,v) in KINDS.items()}
-@functools.lru_cache(maxsize=600)
+@functools.lru_cache(maxsize=80)
 def frame(name,action,k,talk=None):
     """frame number k (24 per second)"""
     return KINDS[name][0](name,action,k/24,talk)

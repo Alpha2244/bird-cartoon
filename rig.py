@@ -162,6 +162,6 @@ def frame(b,action,time,mouth=None,blink=False):
         key.append(round(time*24)%n if a["loop"] else min(n,round(time*24)))
     key=(action,tuple(key),mouth,blink); c=b.setdefault("frames",{})
     if key not in c:
-        if len(c)>500: c.clear()
+        if len(c)>40: c.clear()
         c[key]=pose(b,action,round(time*24)/24,mouth,blink)
     return c[key]
