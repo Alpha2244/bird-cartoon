@@ -2,7 +2,7 @@ name: Voice test
 on:
   push:
     branches: [main]
-    paths: [voice_test.py, ".github/workflows/voice_test.yml"]
+    paths: [voice_test.py, say.py, say.json, ".github/workflows/voice_test.yml"]
   workflow_dispatch:
 permissions:
   contents: write
