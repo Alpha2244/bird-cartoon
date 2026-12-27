@@ -1,0 +1,1877 @@
+{
+ "title": "امانت",
+ "scenes": [
+  {
+   "place": "meadow",
+   "time": "day",
+   "seconds": 6,
+   "mood": "intro",
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "walk",
+     "path": [
+      [
+       0,
+       -150,
+       636
+      ],
+      [
+       4,
+       400,
+       636
+      ]
+     ],
+     "flip": false,
+     "air": false
+    },
+    {
+     "who": "lor",
+     "action": "walk",
+     "path": [
+      [
+       0,
+       1450,
+       636
+      ],
+      [
+       4,
+       880,
+       636
+      ]
+     ],
+     "flip": true,
+     "air": false
+    },
+    {
+     "who": "zwe",
+     "action": "walk",
+     "path": [
+      [
+       0,
+       1600,
+       636
+      ],
+      [
+       4,
+       1120,
+       636
+      ]
+     ],
+     "flip": true,
+     "air": false
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "سلام ماشومانو! نن یوه ډېره ښکلې کیسه واورئ.",
+     "action": "talk",
+     "at": 3.5
+    },
+    {
+     "who": "narrator",
+     "text": "خو لومړی زموږ چینل سبسکرایب کړئ، او د ګنټۍ تڼۍ ووهئ.",
+     "action": "talk",
+     "at": 0
+    }
+   ],
+   "objects": [],
+   "overlay": "title",
+   "text": "امانت"
+  },
+  {
+   "place": "village_3d",
+   "time": "day",
+   "seconds": 6,
+   "mood": "sad",
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "د ژمي یوه ډېره سړه ورځ وه.",
+     "action": "talk",
+     "at": 0.6
+    },
+    {
+     "who": "narrator",
+     "text": "په یوه کلي کې یوه غریبه مرغۍ اوسېده. نوم یې مینا وه.",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "narrator",
+     "text": "د مینا په کور کې د خوړلو هېڅ شی نه وو.",
+     "action": "talk",
+     "at": 0
+    }
+   ],
+   "objects": [],
+   "snow": true
+  },
+  {
+   "place": "home",
+   "time": "day",
+   "seconds": 4,
+   "mood": "sad",
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       340,
+       636
+      ]
+     ],
+     "flip": false
+    },
+    {
+     "who": "lor",
+     "action": "cry",
+     "path": [
+      [
+       0,
+       760,
+       636
+      ]
+     ],
+     "flip": true
+    },
+    {
+     "who": "zwe",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       1050,
+       636
+      ]
+     ],
+     "flip": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "د مینا ماشومان ډېر وږي شوي وو.",
+     "action": "talk",
+     "at": 0.4
+    },
+    {
+     "who": "narrator",
+     "text": "لور یې په ژړا شوه او وې ویل.",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "lor",
+     "text": "مورې، زه ډېره وږې یم. ما ته ډوډۍ راکړه.",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "zwe",
+     "text": "مورې، زه هم وږی یم. له پرونه مې هېڅ نه دي خوړلي.",
+     "action": "shrug",
+     "at": 0
+    }
+   ],
+   "objects": []
+  },
+  {
+   "place": "home",
+   "time": "day",
+   "seconds": 4,
+   "mood": "sad",
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       340,
+       636
+      ]
+     ],
+     "flip": false
+    },
+    {
+     "who": "lor",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       760,
+       636
+      ]
+     ],
+     "flip": true
+    },
+    {
+     "who": "zwe",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       1050,
+       636
+      ]
+     ],
+     "flip": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "مینا خپل ماشومان غېږ ته ونیول.",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "meena",
+     "text": "زما ګرانو بچو، غم مه کوئ. الله مهربان دی.",
+     "action": "explain",
+     "at": 0
+    },
+    {
+     "who": "meena",
+     "text": "زه به ځم او تاسو ته به څه راوړم.",
+     "action": "explain",
+     "at": 0
+    },
+    {
+     "who": "lor",
+     "text": "مورې، بهر خو ډېره یخني ده!",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "meena",
+     "text": "مور د خپلو بچو لپاره له یخنۍ نه وېرېږي.",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "narrator",
+     "text": "او داسې مینا د خوراک په لټه کې روانه شوه.",
+     "action": "talk",
+     "at": 0
+    }
+   ],
+   "objects": []
+  },
+  {
+   "place": "meadow",
+   "time": "day",
+   "seconds": 6,
+   "mood": "sad",
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "walk",
+     "path": [
+      [
+       0,
+       -150,
+       636
+      ],
+      [
+       6,
+       620,
+       636
+      ]
+     ],
+     "flip": false,
+     "air": false
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "بهر سړه هوا چلېده، خو مینا ونه درېده.",
+     "action": "talk",
+     "at": 0.5
+    },
+    {
+     "who": "narrator",
+     "text": "هغې دعا وکړه.",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "meena",
+     "text": "یا الله، زما بچي وږي دي. ما ته حلاله روزي راکړه.",
+     "action": "explain",
+     "at": 0
+    }
+   ],
+   "objects": [],
+   "snow": true
+  },
+  {
+   "place": "forest",
+   "time": "day",
+   "seconds": 4,
+   "mood": "tense",
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "walk",
+     "path": [
+      [
+       0,
+       100,
+       636
+      ],
+      [
+       3,
+       480,
+       636
+      ]
+     ],
+     "flip": false,
+     "air": false
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "مینا ډېره وګرځېده، او ځنګل ته ورسېده.",
+     "action": "talk",
+     "at": 0.4
+    },
+    {
+     "who": "narrator",
+     "text": "ناڅاپه یې سترګې په یو ځلېدونکي شي ولګېدې.",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "meena",
+     "text": "دا څه شی دی چې داسې ځلېږي؟",
+     "action": "point",
+     "at": 0
+    }
+   ],
+   "objects": [
+    {
+     "name": "necklace",
+     "x": 820,
+     "y": 665
+    }
+   ],
+   "snow": true
+  },
+  {
+   "place": "forest",
+   "time": "day",
+   "seconds": 4,
+   "mood": "happy",
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "hop",
+     "path": [
+      [
+       0,
+       480,
+       636
+      ],
+      [
+       1,
+       630,
+       636
+      ]
+     ],
+     "flip": false,
+     "air": false
+    }
+   ],
+   "lines": [
+    {
+     "who": "meena",
+     "text": "واه! دا خو د سرو زرو امېل دی!",
+     "action": "explain",
+     "at": 0.8
+    },
+    {
+     "who": "meena",
+     "text": "په منځ کې یې یو سور غمی هم لګېدلی دی.",
+     "action": "point",
+     "at": 0
+    },
+    {
+     "who": "narrator",
+     "text": "مینا امېل واخیست، او کور ته راغله.",
+     "action": "talk",
+     "at": 0
+    }
+   ],
+   "objects": [
+    {
+     "name": "necklace",
+     "x": 820,
+     "y": 665
+    }
+   ],
+   "snow": true
+  },
+  {
+   "place": "home",
+   "time": "evening",
+   "seconds": 4,
+   "mood": "happy",
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "walk",
+     "path": [
+      [
+       0,
+       -150,
+       636
+      ],
+      [
+       2.5,
+       340,
+       636
+      ]
+     ],
+     "flip": false,
+     "air": false
+    },
+    {
+     "who": "lor",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       760,
+       636
+      ]
+     ],
+     "flip": true
+    },
+    {
+     "who": "zwe",
+     "action": "hop",
+     "path": [
+      [
+       0,
+       1050,
+       636
+      ]
+     ],
+     "flip": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "ماشومانو چې امېل ولید، ډېر خوشاله شول.",
+     "action": "talk",
+     "at": 0.3
+    },
+    {
+     "who": "narrator",
+     "text": "زوی یې منډه کړه او وې ویل.",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "zwe",
+     "text": "مورې! دا امېل خرڅ کړه، موږ به مالدار شو!",
+     "action": "explain",
+     "at": 0
+    },
+    {
+     "who": "lor",
+     "text": "بیا به ښه ډوډۍ وخورو، او نوې جامې به واخلو!",
+     "action": "talk",
+     "at": 0
+    }
+   ],
+   "objects": [
+    {
+     "name": "necklace",
+     "x": 0,
+     "y": 0,
+     "hold": "meena",
+     "until": 2.5
+    },
+    {
+     "name": "necklace",
+     "x": 530,
+     "y": 670,
+     "layer": "front",
+     "from": 2.5
+    }
+   ]
+  },
+  {
+   "place": "home",
+   "time": "evening",
+   "seconds": 4,
+   "mood": "sad",
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       340,
+       636
+      ]
+     ],
+     "flip": false
+    },
+    {
+     "who": "lor",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       760,
+       636
+      ]
+     ],
+     "flip": true
+    },
+    {
+     "who": "zwe",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       1050,
+       636
+      ]
+     ],
+     "flip": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "خو مینا سر وښوراوه.",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "meena",
+     "text": "نه بچو. دا زموږ نه دی. له چا نه ورک شوی دی.",
+     "action": "explain",
+     "at": 0
+    },
+    {
+     "who": "zwe",
+     "text": "خو مورې، موږ خو وږي یو.",
+     "action": "shrug",
+     "at": 0
+    },
+    {
+     "who": "meena",
+     "text": "موږ غریبان یو، خو د بل مال نه خورو.",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "lor",
+     "text": "که یې خاوند پیدا نه شي، بیا؟",
+     "action": "shrug",
+     "at": 0
+    },
+    {
+     "who": "meena",
+     "text": "موږ به یې لټوو. دا امانت دی، او امانت ساتل پکار دي.",
+     "action": "explain",
+     "at": 0
+    }
+   ],
+   "objects": [
+    {
+     "name": "necklace",
+     "x": 530,
+     "y": 670,
+     "layer": "front"
+    }
+   ]
+  },
+  {
+   "place": "village_3d",
+   "time": "night",
+   "seconds": 5,
+   "mood": "sad",
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "هغه شپه ماشومان وږي ویده شول.",
+     "action": "talk",
+     "at": 0.5
+    },
+    {
+     "who": "narrator",
+     "text": "مینا ټوله شپه فکر کاوه، چې دا امېل به د چا وي.",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "narrator",
+     "text": "د هغې زړه ویل، چې خاوند به یې ډېر خپه وي.",
+     "action": "talk",
+     "at": 0
+    }
+   ],
+   "objects": []
+  },
+  {
+   "place": "market",
+   "time": "day",
+   "seconds": 4,
+   "mood": "happy",
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "walk",
+     "path": [
+      [
+       0,
+       -150,
+       636
+      ],
+      [
+       3,
+       360,
+       636
+      ]
+     ],
+     "flip": false,
+     "air": false
+    },
+    {
+     "who": "toti_gull",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       900,
+       636
+      ]
+     ],
+     "flip": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "سبا سهار مینا بازار ته لاړه.",
+     "action": "talk",
+     "at": 0.5
+    },
+    {
+     "who": "narrator",
+     "text": "هلته یې توتۍ ولیده، او پوښتنه یې ترې وکړه.",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "meena",
+     "text": "توتۍ خورې، له چا نه څه شی ورک شوی دی؟",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "toti_gull",
+     "text": "زه خو نه یم خبره. څه دې موندلي دي؟",
+     "action": "shrug",
+     "at": 0
+    },
+    {
+     "who": "meena",
+     "text": "یو قیمتي شی مې موندلی دی. خاوند یې لټوم.",
+     "action": "explain",
+     "at": 0
+    }
+   ],
+   "objects": []
+  },
+  {
+   "place": "market",
+   "time": "day",
+   "seconds": 4,
+   "mood": "tense",
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       360,
+       636
+      ]
+     ],
+     "flip": false
+    },
+    {
+     "who": "toti_gull",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       1120,
+       636
+      ]
+     ],
+     "flip": true
+    },
+    {
+     "who": "badmash",
+     "action": "walk",
+     "path": [
+      [
+       0,
+       1500,
+       636
+      ],
+      [
+       2,
+       780,
+       636
+      ]
+     ],
+     "flip": true,
+     "air": false
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "بدمعاش خان دا خبرې په غوږ واورېدې.",
+     "action": "talk",
+     "at": 0.3
+    },
+    {
+     "who": "narrator",
+     "text": "هغه ژر راغی، او دروغ یې پیل کړل.",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "badmash",
+     "text": "اې مینا! هغه شی زما دی. ژر یې ما ته راکړه!",
+     "action": "point",
+     "at": 0
+    },
+    {
+     "who": "meena",
+     "text": "ښه، که ستا دی، نو ووایه چې څه شی دی؟",
+     "action": "explain",
+     "at": 0
+    },
+    {
+     "who": "badmash",
+     "text": "هغه... هغه زما د پیسو کڅوړه ده!",
+     "action": "shrug",
+     "at": 0
+    },
+    {
+     "who": "meena",
+     "text": "نه، دا کڅوړه نه ده.",
+     "action": "explain",
+     "at": 0
+    },
+    {
+     "who": "badmash",
+     "text": "ښه، ښه! هغه زما ګوتمۍ ده!",
+     "action": "talk",
+     "at": 0
+    }
+   ],
+   "objects": []
+  },
+  {
+   "place": "market",
+   "time": "day",
+   "seconds": 4,
+   "mood": "tense",
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       300,
+       636
+      ]
+     ],
+     "flip": false
+    },
+    {
+     "who": "olu_ustad",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       660,
+       636
+      ]
+     ],
+     "flip": true
+    },
+    {
+     "who": "badmash",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       1000,
+       636
+      ]
+     ],
+     "flip": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "هلته بوډا استاد ولاړ وو. هغه ډېر هوښیار وو.",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "olu_ustad",
+     "text": "بدمعاش خانه، رښتینی سړی خپل شی پېژني.",
+     "action": "explain",
+     "at": 0
+    },
+    {
+     "who": "olu_ustad",
+     "text": "تا دوه ځله دروغ وویل.",
+     "action": "point",
+     "at": 0
+    },
+    {
+     "who": "badmash",
+     "text": "زه... زه بیا بل وخت راځم!",
+     "action": "shrug",
+     "at": 0
+    },
+    {
+     "who": "narrator",
+     "text": "بدمعاش خان وشرمېده، او منډه یې کړه.",
+     "action": "talk",
+     "at": 0
+    }
+   ],
+   "objects": []
+  },
+  {
+   "place": "market",
+   "time": "day",
+   "seconds": 4,
+   "mood": "happy",
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       360,
+       636
+      ]
+     ],
+     "flip": false
+    },
+    {
+     "who": "olu_ustad",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       900,
+       636
+      ]
+     ],
+     "flip": true
+    },
+    {
+     "who": "badmash",
+     "action": "walk",
+     "path": [
+      [
+       0,
+       1000,
+       636
+      ],
+      [
+       2,
+       1600,
+       636
+      ]
+     ],
+     "flip": false,
+     "air": false
+    }
+   ],
+   "lines": [
+    {
+     "who": "olu_ustad",
+     "text": "شاباش مینا! تا ښه کار وکړ.",
+     "action": "explain",
+     "at": 0.4
+    },
+    {
+     "who": "olu_ustad",
+     "text": "امېل هغه چا ته ورکړه، چې نښې یې سمې ووایي.",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "meena",
+     "text": "مننه استاده. زه به همداسې وکړم.",
+     "action": "talk",
+     "at": 0
+    }
+   ],
+   "objects": []
+  },
+  {
+   "place": "meadow",
+   "time": "day",
+   "seconds": 8,
+   "mood": "tense",
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "walk",
+     "path": [
+      [
+       0,
+       -150,
+       636
+      ],
+      [
+       8,
+       640,
+       636
+      ]
+     ],
+     "flip": false,
+     "air": false
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "مینا کور ته روانه وه، چې آسمان تک تور شو.",
+     "action": "talk",
+     "at": 0.4
+    },
+    {
+     "who": "narrator",
+     "text": "تېز باد راغی، او سخت باران شروع شو.",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "meena",
+     "text": "اوف! څومره سخت توپان دی!",
+     "action": "shrug",
+     "at": 0
+    },
+    {
+     "who": "narrator",
+     "text": "خو مینا امېل ټینګ ونیوه، چې ورک نه شي.",
+     "action": "talk",
+     "at": 0
+    }
+   ],
+   "objects": [],
+   "rain": true
+  },
+  {
+   "place": "home",
+   "time": "evening",
+   "seconds": 4,
+   "mood": "sad",
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       340,
+       636
+      ]
+     ],
+     "flip": false
+    },
+    {
+     "who": "lor",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       760,
+       636
+      ]
+     ],
+     "flip": true
+    },
+    {
+     "who": "zwe",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       1050,
+       636
+      ]
+     ],
+     "flip": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "مینا لنده خېسته کور ته ورسېده.",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "lor",
+     "text": "مورې، تا خو بیا هم ډوډۍ رانه وړه.",
+     "action": "shrug",
+     "at": 0
+    },
+    {
+     "who": "zwe",
+     "text": "یو امېل درسره دی، او موږ له لوږې مرو!",
+     "action": "explain",
+     "at": 0
+    },
+    {
+     "who": "narrator",
+     "text": "مینا ته ډېر غم ورغی، خو صبر یې وکړ.",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "meena",
+     "text": "بچو، لوږه به تېره شي. خو که خیانت وکړو، شرم به پاتې شي.",
+     "action": "explain",
+     "at": 0
+    },
+    {
+     "who": "lor",
+     "text": "سمه ده مورې. موږ به صبر وکړو.",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "meena",
+     "text": "شاباش زما لورې. الله د صبر والا سره دی.",
+     "action": "explain",
+     "at": 0
+    }
+   ],
+   "objects": [
+    {
+     "name": "necklace",
+     "x": 530,
+     "y": 670,
+     "layer": "front"
+    }
+   ]
+  },
+  {
+   "place": "river",
+   "time": "day",
+   "seconds": 6,
+   "mood": "sad",
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "walk",
+     "path": [
+      [
+       0,
+       -150,
+       636
+      ],
+      [
+       5,
+       300,
+       636
+      ]
+     ],
+     "flip": false,
+     "air": false
+    },
+    {
+     "who": "mor_rani",
+     "action": "cry",
+     "path": [
+      [
+       0,
+       900,
+       636
+      ]
+     ],
+     "flip": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "بله ورځ لمر راوخوت.",
+     "action": "talk",
+     "at": 0.5
+    },
+    {
+     "who": "narrator",
+     "text": "مینا د سیند غاړې ته لاړه.",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "narrator",
+     "text": "هلته یې مور راڼۍ ولیده، چې په ژړا ناسته وه.",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "mor_rani",
+     "text": "ای خدایه، زما امېل! زه به اوس څه کوم؟",
+     "action": "shrug",
+     "at": 0
+    }
+   ],
+   "objects": []
+  },
+  {
+   "place": "river",
+   "time": "day",
+   "seconds": 4,
+   "mood": "sad",
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       340,
+       636
+      ]
+     ],
+     "flip": false
+    },
+    {
+     "who": "mor_rani",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       900,
+       636
+      ]
+     ],
+     "flip": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "meena",
+     "text": "مور راڼۍ خورې، ولې ژاړې؟",
+     "action": "talk",
+     "at": 0.4
+    },
+    {
+     "who": "mor_rani",
+     "text": "زما امېل رانه ورک شوی دی.",
+     "action": "explain",
+     "at": 0
+    },
+    {
+     "who": "mor_rani",
+     "text": "هغه زما د مور نښه وه. بل هېڅ شی مې ترې نه دی پاتې.",
+     "action": "explain",
+     "at": 0
+    },
+    {
+     "who": "meena",
+     "text": "غم مه کوه. ماته ووایه، امېل دې څنګه وو؟",
+     "action": "explain",
+     "at": 0
+    },
+    {
+     "who": "mor_rani",
+     "text": "د سرو زرو وو.",
+     "action": "explain",
+     "at": 0
+    },
+    {
+     "who": "mor_rani",
+     "text": "او په منځ کې یې یو سور غمی لګېدلی وو.",
+     "action": "point",
+     "at": 0
+    }
+   ],
+   "objects": []
+  },
+  {
+   "place": "river",
+   "time": "day",
+   "seconds": 4,
+   "mood": "happy",
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       420,
+       636
+      ]
+     ],
+     "flip": false
+    },
+    {
+     "who": "mor_rani",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       880,
+       636
+      ]
+     ],
+     "flip": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "مینا پوه شوه، چې دا رښتیا وایي.",
+     "action": "talk",
+     "at": 0.3
+    },
+    {
+     "who": "meena",
+     "text": "واخله خورې، دا ستا امانت دی.",
+     "action": "point",
+     "at": 0
+    },
+    {
+     "who": "narrator",
+     "text": "مینا امېل هغې ته ورکړ.",
+     "action": "talk",
+     "at": 0
+    }
+   ],
+   "objects": [
+    {
+     "name": "necklace",
+     "x": 650,
+     "y": 665
+    }
+   ]
+  },
+  {
+   "place": "river",
+   "time": "day",
+   "seconds": 4,
+   "mood": "happy",
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       360,
+       636
+      ]
+     ],
+     "flip": false
+    },
+    {
+     "who": "mor_rani",
+     "action": "hop",
+     "path": [
+      [
+       0,
+       880,
+       636
+      ]
+     ],
+     "flip": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "mor_rani",
+     "text": "زما امېل! زما ښکلی امېل!",
+     "action": "explain",
+     "at": 0.4
+    },
+    {
+     "who": "narrator",
+     "text": "مور راڼۍ له خوشالۍ نه ټوپونه ووهل.",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "mor_rani",
+     "text": "مینا، ته څومره ښه مرغۍ یې!",
+     "action": "explain",
+     "at": 0
+    },
+    {
+     "who": "meena",
+     "text": "دا زما دنده وه خورې.",
+     "action": "talk",
+     "at": 0
+    }
+   ],
+   "objects": [
+    {
+     "name": "necklace",
+     "x": 0,
+     "y": 0,
+     "hold": "mor_rani"
+    }
+   ]
+  },
+  {
+   "place": "river",
+   "time": "day",
+   "seconds": 4,
+   "mood": "happy",
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       360,
+       636
+      ]
+     ],
+     "flip": false
+    },
+    {
+     "who": "mor_rani",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       880,
+       636
+      ]
+     ],
+     "flip": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "mor_rani",
+     "text": "ستا رنګ رانه پټ نه دی. ماشومان دې وږي خو نه دي؟",
+     "action": "talk",
+     "at": 0.4
+    },
+    {
+     "who": "narrator",
+     "text": "مینا سر ښکته کړ.",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "meena",
+     "text": "هو خورې. خو الله به یې رزق راکړي.",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "mor_rani",
+     "text": "الله ستا رزق زما په لاس رالېږلی دی. راځه زما سره!",
+     "action": "explain",
+     "at": 0
+    }
+   ],
+   "objects": [
+    {
+     "name": "necklace",
+     "x": 0,
+     "y": 0,
+     "hold": "mor_rani"
+    }
+   ]
+  },
+  {
+   "place": "garden",
+   "time": "day",
+   "seconds": 4,
+   "mood": "happy",
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       250,
+       636
+      ]
+     ],
+     "flip": false
+    },
+    {
+     "who": "mor_rani",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       1080,
+       636
+      ]
+     ],
+     "flip": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "مور راڼۍ مینا خپل باغ ته بوتله.",
+     "action": "talk",
+     "at": 0.4
+    },
+    {
+     "who": "narrator",
+     "text": "هغې مینا ته دانې، مېوې، او یوه ښکلې ډالۍ ورکړه.",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "mor_rani",
+     "text": "دا ټول ستا دي. دا ستا د ایماندارۍ انعام دی.",
+     "action": "point",
+     "at": 0
+    },
+    {
+     "who": "meena",
+     "text": "ډېره مننه خورې. الله دې خوشاله لره.",
+     "action": "explain",
+     "at": 0
+    }
+   ],
+   "objects": [
+    {
+     "name": "grain",
+     "x": 480,
+     "y": 665
+    },
+    {
+     "name": "basket",
+     "x": 700,
+     "y": 670
+    },
+    {
+     "name": "gift",
+     "x": 890,
+     "y": 668
+    }
+   ]
+  },
+  {
+   "place": "home",
+   "time": "evening",
+   "seconds": 4,
+   "mood": "happy",
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       340,
+       636
+      ]
+     ],
+     "flip": false
+    },
+    {
+     "who": "lor",
+     "action": "hop",
+     "path": [
+      [
+       0,
+       760,
+       636
+      ]
+     ],
+     "flip": true
+    },
+    {
+     "who": "zwe",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       1050,
+       636
+      ]
+     ],
+     "flip": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "مینا ډک لاسونه کور ته راغله.",
+     "action": "talk",
+     "at": 0.4
+    },
+    {
+     "who": "lor",
+     "text": "واه مورې! دومره ډېر خوراک!",
+     "action": "explain",
+     "at": 0
+    },
+    {
+     "who": "zwe",
+     "text": "دا دې له کومه راوړل؟",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "meena",
+     "text": "دا د امانت برکت دی بچو.",
+     "action": "explain",
+     "at": 0
+    },
+    {
+     "who": "zwe",
+     "text": "مورې، ما ته ووایه چې امېل خرڅ کړه. زه غلط وم.",
+     "action": "shrug",
+     "at": 0
+    },
+    {
+     "who": "meena",
+     "text": "هېڅ خبره نه ده زویه. مهمه دا ده چې ته پوه شوې.",
+     "action": "explain",
+     "at": 0
+    }
+   ],
+   "objects": [
+    {
+     "name": "basket",
+     "x": 550,
+     "y": 680,
+     "layer": "front"
+    },
+    {
+     "name": "gift",
+     "x": 900,
+     "y": 680,
+     "layer": "front"
+    }
+   ]
+  },
+  {
+   "place": "village_3d",
+   "time": "day",
+   "seconds": 4,
+   "mood": "happy",
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "walk+peck",
+     "path": [
+      [
+       0,
+       420,
+       636
+      ]
+     ],
+     "flip": false
+    },
+    {
+     "who": "lor",
+     "action": "peck",
+     "path": [
+      [
+       0,
+       680,
+       636
+      ]
+     ],
+     "flip": false
+    },
+    {
+     "who": "zwe",
+     "action": "peck",
+     "path": [
+      [
+       0,
+       900,
+       636
+      ]
+     ],
+     "flip": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "هغه ورځ د مینا ټولې کورنۍ ماړه خېټه ډوډۍ وخوړه.",
+     "action": "talk",
+     "at": 0.5
+    },
+    {
+     "who": "narrator",
+     "text": "کلي والا ټول د مینا د ایماندارۍ صفت کاوه.",
+     "action": "talk",
+     "at": 0
+    }
+   ],
+   "objects": [
+    {
+     "name": "grain",
+     "x": 660,
+     "y": 665,
+     "layer": "front"
+    }
+   ]
+  },
+  {
+   "place": "meadow",
+   "time": "day",
+   "seconds": 4,
+   "mood": "happy",
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       340,
+       636
+      ]
+     ],
+     "flip": false
+    },
+    {
+     "who": "lor",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       760,
+       636
+      ]
+     ],
+     "flip": true
+    },
+    {
+     "who": "zwe",
+     "action": "stand",
+     "path": [
+      [
+       0,
+       1050,
+       636
+      ]
+     ],
+     "flip": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "ماشومانو، له دې کیسې موږ څه زده کړل؟",
+     "action": "talk",
+     "at": 0.5
+    },
+    {
+     "who": "narrator",
+     "text": "د بل چا شی امانت دی. هغه باید خپل خاوند ته ورکړو.",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "meena",
+     "text": "تل رښتیا وایئ.",
+     "action": "explain",
+     "at": 0
+    },
+    {
+     "who": "lor",
+     "text": "چا ته دروغ مه وایئ.",
+     "action": "talk",
+     "at": 0
+    },
+    {
+     "who": "zwe",
+     "text": "او صبر کوئ!",
+     "action": "explain",
+     "at": 0
+    }
+   ],
+   "objects": []
+  },
+  {
+   "place": "meadow",
+   "time": "day",
+   "seconds": 6,
+   "mood": "intro",
+   "camera": {
+    "shot": "push_in"
+   },
+   "actors": [
+    {
+     "who": "meena",
+     "action": "hop",
+     "path": [
+      [
+       0,
+       250,
+       636
+      ]
+     ],
+     "flip": false
+    },
+    {
+     "who": "lor",
+     "action": "hop",
+     "path": [
+      [
+       0,
+       950,
+       636
+      ]
+     ],
+     "flip": true
+    },
+    {
+     "who": "zwe",
+     "action": "hop",
+     "path": [
+      [
+       0,
+       1150,
+       636
+      ]
+     ],
+     "flip": true
+    }
+   ],
+   "lines": [
+    {
+     "who": "narrator",
+     "text": "که کیسه مو خوښه شوه، لایک یې کړئ.",
+     "action": "talk",
+     "at": 0.5
+    },
+    {
+     "who": "narrator",
+     "text": "زموږ چینل سبسکرایب کړئ. په امان د الله!",
+     "action": "talk",
+     "at": 0
+    }
+   ],
+   "objects": [],
+   "overlay": "like",
+   "text": "پای"
+  }
+ ]
+}

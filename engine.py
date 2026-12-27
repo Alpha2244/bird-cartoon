@@ -1,7 +1,7 @@
 """story.json -> video.   python engine.py story.json out.mp4"""
 import json, math, random, subprocess, sys
 from PIL import Image, ImageDraw, ImageEnhance, ImageChops
-import backgrounds, objects, rig, places, pictures, recipes, layout, creatures, speech
+import backgrounds, objects, rig, places, pictures, recipes, layout, creatures, speech, overlays
 from camera import Camera
 W,H,FPS=1280,720,24
 birds={}; sized={}
@@ -106,6 +106,8 @@ def render(story,out):
                 if a.get("front"): draw_actor(fr,a,t,n,talk)
             put("held")
             img=fr.convert("RGB")
+            if sc.get("rain"): img=overlays.rain(img,t)
+            if sc.get("overlay"): img=overlays.draw(img,sc,t)
             if sc.get("snow"):
                 d=ImageDraw.Draw(img,"RGBA"); r=random.Random(5)
                 for i in range(170):

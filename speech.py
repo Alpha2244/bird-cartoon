@@ -28,15 +28,19 @@ class Talk:
                 return "+".join(rest+[gesture]),l["mouth"][min(len(l["mouth"])-1,int((t-l["start"])*FPS))]
         return "+".join(rest) or "stand",(None if any(p in ("peck","drink","cry","scared") for p in rest) else 0.0)
 def add_sound(video,out,scenes,talks):
-    if not any(t.lines for t in talks): os.replace(video,out); return
-    lengths=[int(sc["seconds"]*FPS)*RATE//FPS for sc in scenes]
-    track=array.array("h",bytes(2*sum(lengths))); at=0
-    for n,talk in zip(lengths,talks):
+    import numpy as np, sound
+    lengths=[int(sc["seconds"]*FPS)/FPS for sc in scenes]
+    bg=sound.background(scenes,lengths); voice_=np.zeros_like(bg); busy=np.zeros_like(bg); at=0.0
+    for sec,talk in zip(lengths,talks):
         for l in talk.lines:
-            i=at+int(l["start"]*RATE); part=l["data"][:max(0,len(track)-i)]
-            for j,v in enumerate(part): track[i+j]=max(-32768,min(32767,track[i+j]+v))
-        at+=n
+            i=int((at+l["start"])*RATE); d=np.frombuffer(l["data"].tobytes(),np.int16)[:max(0,len(voice_)-i)]
+            voice_[i:i+len(d)]+=d/32768; busy[max(0,i-RATE//5):i+len(d)+RATE//4]=1
+        at+=sec
+    k=RATE//4; c=np.concatenate(([0.0],np.cumsum(np.pad(busy,(k//2,k-k//2),mode="edge"))))
+    duck=(c[k:k+len(busy)]-c[:len(busy)])/k          # music goes quieter while somebody speaks
+    mix=np.clip(voice_*.95+bg*(1-.55*duck),-1,1)
     wav=out+".wav"
-    with wave.open(wav,"wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE); w.writeframes(track.tobytes())
-    subprocess.run(["ffmpeg","-v","error","-y","-i",video,"-i",wav,"-c:v","copy","-c:a","aac","-b:a","160k","-movflags","+faststart",out],check=True)
+    with wave.open(wav,"wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE); w.writeframes((mix*32767).astype(np.int16).tobytes())
+    subprocess.run(["ffmpeg","-v","error","-y","-i",video,"-i",wav,"-c:v","copy","-af","loudnorm=I=-14:TP=-1.5","-ar","48000",
+                    "-c:a","aac","-b:a","160k","-movflags","+faststart","-shortest",out],check=True)
     os.remove(wav); os.remove(video)

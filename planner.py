@@ -71,6 +71,10 @@ def clean(story):
         c={"place":s.get("place") if s.get("place") in backgrounds.PLACES else "meadow",
            "time":s.get("time") if s.get("time") in TIMES else "day","seconds":sec,"actors":[],"objects":[],"shake":[]}
         if s.get("snow"): c["snow"]=True
+        if s.get("rain"): c["rain"]=True
+        if s.get("mood") in ("happy","sad","tense","intro","none"): c["mood"]=s["mood"]
+        if s.get("overlay") in ("title","like"):
+            c["overlay"]=s["overlay"]; c["text"]=str(s.get("text",""))[:40]
         if s.get("scroll"): c["scroll"]=num(s["scroll"],50,500,260)
         for a in s.get("actors",[]):
             if a.get("who") not in SIZE: print("skipped unknown bird:",a.get("who")); continue
