@@ -10,6 +10,8 @@ Moving animals/people/snakes are in creatures.py (used as actors). For a new one
 Speaking actions: talk, explain, point, shrug.
 Use several actions at once ("fly+talk", "walk+peck"); blinking is automatic. Camera (user rule): narrator speaking = whole place; one character speaking = a bit closer, gliding straight to the next; several at once = still; while someone moves, keep everyone in view; a line can set "look" to show the character it talks about.
 Narrator: lines with who "narrator" (tell the story, link scenes). "together":true = same time as the previous line. "snow":true = cold snowy day.
+Order in a scene (user rule): narrator describes first, then movement, then dialogue; the engine does this if narrator lines come first. A narrator line must describe the scene it is in, never the next one. Calm movement: one action at a time unless needed.
+Pashto: the user is from Bajaur (northern/Yusufzai speech); avoid southern or literary words; show the user the text before rendering.
 Pashto must be simple, everyday words that children from any region understand.
 Sound is automatic (sound.py): scene "mood": happy|sad|tense|intro|none, "rain", "snow". "overlay":"title"|"like" with "text" for the opening and ending.
 Story shape (from the style the user studied): intro + subscribe, narrator carries the story and introduces speakers, short simple dialogue, clear lesson, like/subscribe; about 8 minutes. Never copy another channel's story or lines.

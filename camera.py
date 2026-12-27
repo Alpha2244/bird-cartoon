@@ -76,7 +76,7 @@ class Camera:
             who=line.get("look") or line["who"]
             for a in actors:
                 if a["who"]==who:
-                    x,y,_=self.where(a["path"],t); return x,y-a["size"]*.55,1.38
+                    x,y,_=self.where(a["path"],t); return x,y-a["size"]*.55,1.2
         return None
     def apply(self,img,t,dt):
         x,y,z=self.wanted(t)
@@ -85,7 +85,7 @@ class Camera:
         if hit: x,y,z=hit
         z=max(1.0,min(1.9,z))
         if auto and self.pos:   # glide there, like a real camera
-            k=1-math.exp(-4*dt); x,y,z=(p+(v-p)*k for p,v in zip(self.pos,(x,y,z)))
+            k=1-math.exp(-2.5*dt); x,y,z=(p+(v-p)*k for p,v in zip(self.pos,(x,y,z)))
         self.pos=(x,y,z)
         trauma=0
         for st,power in self.scene.get("shake",[]):

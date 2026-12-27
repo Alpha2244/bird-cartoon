@@ -45,6 +45,9 @@ def draw_actor(fr,a,t,n,talk=None):
     if not near: parts=[p for p in parts if not (p=="walk" or (p=="hop" and travels))] or ["stand"]
     act="+".join(parts)
     time=t-a.get("from",0)+(n*.13 if all(rig.A[p]["loop"] for p in parts) or a["who"] in creatures.KINDS else 0)
+    if talk is not None and talk.progress is not None and len(parts)==1 and a["who"] not in creatures.KINDS:
+        time=talk.progress*rig.A[act]["seconds"]
+    if not travels and "hop" in parts and t>1.2: act="+".join(p for p in parts if p!="hop") or "stand"; parts=act.split("+")
     blink=a["who"] not in creatures.KINDS and rig.blinks(act,time,a["who"])
     im,floor=picture(a["who"],act,time,h,a.get("flip",False),mouth,blink)
     if name=="laugh": y-=abs(math.sin(t*11))*18

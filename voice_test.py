@@ -15,6 +15,7 @@ def audio(voice,style,text):
         headers={"Content-Type":"application/json","x-goog-api-key":os.environ["GEMINI_API_KEY"].strip()})
     r=json.load(urllib.request.urlopen(q,timeout=180))
     return [c["data"] for s in r.get("steps",[]) if s.get("type")=="model_output" for c in s.get("content",[]) if c.get("type")=="audio"][-1]
+os.makedirs("voices/test",exist_ok=True)
 bad=0
 for name,voice,style,text in LINES:
     out=f"voices/test/{name}.wav"
