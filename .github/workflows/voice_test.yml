@@ -1,0 +1,27 @@
+name: Voice test
+on:
+  push:
+    branches: [main]
+    paths: [voice_test.py, ".github/workflows/voice_test.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: video
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python voice_test.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - if: always()
+        run: |
+          git add voices
+          git diff --cached --quiet && exit 0
+          git -c user.name=voice-bot -c user.email=voice-bot@users.noreply.github.com commit -m "Voice test"
+          git pull --rebase && git push
